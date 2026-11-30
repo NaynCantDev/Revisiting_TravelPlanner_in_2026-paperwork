@@ -1,0 +1,218 @@
+[
+    {
+        "travelplanner-via-gpt-4-branch_two-stage_results_logs": "\nThought 1: Need cities in Texas.\nAction 1: CitySearch[Texas]\nObservation 1: ['Abilene', 'Amarillo', 'Harlingen', 'Lubbock', 'College Station', 'Corpus Christi', 'Wichita Falls', 'Waco', 'San Angelo', 'Houston', 'San Antonio', 'Del Rio', 'Mission', 'Beaumont', 'Longview', 'Midland', 'El Paso', 'Brownsville', 'Austin', 'Dallas', 'Killeen', 'Laredo', 'Texarkana']\nThought 2: Need flight from Punta Gorda to Houston on 2022-03-13.\nAction 2: FlightSearch[Punta Gorda, Houston, 2022-03-13]\nObservation 2: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 3: Need flight from Punta Gorda to Dallas on 2022-03-13.\nAction 3: FlightSearch[Punta Gorda, Dallas, 2022-03-13]\nObservation 3: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 4: Need flight from Punta Gorda to Austin on 2022-03-13.\nAction 4: FlightSearch[Punta Gorda, Austin, 2022-03-13]\nObservation 4: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 5: Need flight from Punta Gorda to San Antonio on 2022-03-13.\nAction 5: FlightSearch[Punta Gorda, San Antonio, 2022-03-13]\nObservation 5: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 6: San Antonio flight not exist. Houston flight exist but not in Notebook. Re-search Houston flight to save.\nAction 6: FlightSearch[Punta Gorda, Houston, 2022-03-13]\nObservation 6: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 7: Houston has no flight. Check Dallas flight from Punta Gorda on 2022-03-13.\nAction 7: FlightSearch[Punta Gorda, Dallas, 2022-03-13]\nObservation 7: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 8: Dallas flight not exist. Check Austin flight from Punta Gorda on 2022-03-13.\nAction 8: FlightSearch[Punta Gorda, Austin, 2022-03-13]\nObservation 8: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 9: Austin flight not exist. Check flight to El Paso from Punta Gorda on 2022-03-13.\nAction 9: FlightSearch[Punta Gorda, El Paso, 2022-03-13]\nObservation 9: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 10: Need flight from Punta Gorda to Houston on 2022-03-13. Re-search to write to Notebook.\nAction 10: FlightSearch[Punta Gorda, Houston, 2022-03-13]\nObservation 10: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 11: Thought 11: Houston has no flight. Need flight from Punta Gorda to Dallas on 2022-03-13.\nAction 11: FlightSearch[Punta Gorda, Dallas, 2022-03-13]\nObservation 11: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 12: Dallas no flight. Need flight from Punta Gorda to Houston on 2022-03-13.\nAction 12: FlightSearch[Punta Gorda, Houston, 2022-03-13]\nObservation 12: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 13: Thought 13: Need flight from Punta Gorda to Dallas on 2022-03-13.\nAction 13: FlightSearch[Punta Gorda, Dallas, 2022-03-13]\nObservation 13: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 14: Houston flight exist. Search Houston flight again to write Notebook.\nAction 14: FlightSearch[Punta Gorda, Houston, 2022-03-13]\nObservation 14: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 15: Houston has no flight. Check flight to Dallas on 2022-03-13.\nAction 15: FlightSearch[Punta Gorda, Dallas, 2022-03-13]\nObservation 15: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 16: Dallas has no flight. Houston flight exists. Re-search Houston flight to write into Notebook.\nAction 16: FlightSearch[Punta Gorda, Houston, 2022-03-13]\nObservation 16: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 17: No flight to Houston. Check flight from Punta Gorda to Amarillo on 2022-03-13.\nAction 17: FlightSearch[Punta Gorda, Amarillo, 2022-03-13]\nObservation 17: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 18: Need flight from Punta Gorda to Houston on 2022-03-13. Re-search to record in Notebook.\nAction 18: FlightSearch[Punta Gorda, Houston, 2022-03-13]\nObservation 18: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 19: No flight to Houston. Check flight to Harlingen from Punta Gorda on 2022-03-13.\nAction 19: FlightSearch[Punta Gorda, Harlingen, 2022-03-13]\nObservation 19: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 20: Harlingen has no flight. Check flight from Punta Gorda to Houston on 2022-03-13.\nAction 20: FlightSearch[Punta Gorda, Houston, 2022-03-13]\nObservation 20: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 21: No flight Punta Gorda to Houston. Check flight to Lubbock on 2022-03-13.\nAction 21: FlightSearch[Punta Gorda, Lubbock, 2022-03-13]\nObservation 21: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 22: Need flight from Punta Gorda to Houston on 2022-03-13. Search and save to Notebook.\nAction 22: FlightSearch[Punta Gorda, Houston, 2022-03-13]\nObservation 22: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 23: No flight to Houston. Check flight from Punta Gorda to Corpus Christi on 2022-03-13.\nAction 23: FlightSearch[Punta Gorda, Corpus Christi, 2022-03-13]\nObservation 23: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 24: No flight to Corpus Christi. Re-search flight from Punta Gorda to Houston on 2022-03-13 to store in Notebook.\nAction 24: FlightSearch[Punta Gorda, Houston, 2022-03-13]\nObservation 24: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 25: Need flight from Punta Gorda to Brownsville on 2022-03-13.\nAction 25: FlightSearch[Punta Gorda, Brownsville, 2022-03-13]\nObservation 25: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 26: No flight to Brownsville. Re-search flight from Punta Gorda to Houston on 2022-03-13 to store in Notebook.\nAction 26: FlightSearch[Punta Gorda, Houston, 2022-03-13]\nObservation 26: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 27: Need flight from Punta Gorda to College Station on 2022-03-13.\nAction 27: FlightSearch[Punta Gorda, College Station, 2022-03-13]\nObservation 27: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 28: Need flight from Punta Gorda to Killeen on 2022-03-13.\nAction 28: FlightSearch[Punta Gorda, Killeen, 2022-03-13]\nObservation 28: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 29: No flight to Killeen. Re-search flight from Punta Gorda to Houston on 2022-03-13.\nAction 29: FlightSearch[Punta Gorda, Houston, 2022-03-13]\nObservation 29: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 30: Need flight from Punta Gorda to Abilene on 2022-03-13.\nAction 30: FlightSearch[Punta Gorda, Abilene, 2022-03-13]\nObservation 30: There is no flight from Punta Gorda to Abilene on 2022-03-13.",
+        "travelplanner-via-gpt-4-branch_two-stage_results": "",
+        "travelplanner-via-gpt-4-branch_two-stage_action_logs": [
+            {
+                "step": 1,
+                "thought": "Thought 1: Need cities in Texas.",
+                "action": "Action 1: CitySearch[Texas]",
+                "observation": "['Abilene', 'Amarillo', 'Harlingen', 'Lubbock', 'College Station', 'Corpus Christi', 'Wichita Falls', 'Waco', 'San Angelo', 'Houston', 'San Antonio', 'Del Rio', 'Mission', 'Beaumont', 'Longview', 'Midland', 'El Paso', 'Brownsville', 'Austin', 'Dallas', 'Killeen', 'Laredo', 'Texarkana']",
+                "state": "Successful"
+            },
+            {
+                "step": 2,
+                "thought": "Thought 2: Need flight from Punta Gorda to Houston on 2022-03-13.",
+                "action": "Action 2: FlightSearch[Punta Gorda, Houston, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Houston on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 3,
+                "thought": "Thought 3: Need flight from Punta Gorda to Dallas on 2022-03-13.",
+                "action": "Action 3: FlightSearch[Punta Gorda, Dallas, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Dallas on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 4,
+                "thought": "Thought 4: Need flight from Punta Gorda to Austin on 2022-03-13.",
+                "action": "Action 4: FlightSearch[Punta Gorda, Austin, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Austin on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 5,
+                "thought": "Thought 5: Need flight from Punta Gorda to San Antonio on 2022-03-13.",
+                "action": "Action 5: FlightSearch[Punta Gorda, San Antonio, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to San Antonio on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 6,
+                "thought": "Thought 6: San Antonio flight not exist. Houston flight exist but not in Notebook. Re-search Houston flight to save.",
+                "action": "Action 6: FlightSearch[Punta Gorda, Houston, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Houston on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 7,
+                "thought": "Thought 7: Houston has no flight. Check Dallas flight from Punta Gorda on 2022-03-13.",
+                "action": "Action 7: FlightSearch[Punta Gorda, Dallas, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Dallas on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 8,
+                "thought": "Thought 8: Dallas flight not exist. Check Austin flight from Punta Gorda on 2022-03-13.",
+                "action": "Action 8: FlightSearch[Punta Gorda, Austin, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Austin on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 9,
+                "thought": "Thought 9: Austin flight not exist. Check flight to El Paso from Punta Gorda on 2022-03-13.",
+                "action": "Action 9: FlightSearch[Punta Gorda, El Paso, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to El Paso on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 10,
+                "thought": "Thought 10: Need flight from Punta Gorda to Houston on 2022-03-13. Re-search to write to Notebook.",
+                "action": "Action 10: FlightSearch[Punta Gorda, Houston, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Houston on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 11,
+                "thought": "Thought 11: Thought 11: Houston has no flight. Need flight from Punta Gorda to Dallas on 2022-03-13.",
+                "action": "Action 11: FlightSearch[Punta Gorda, Dallas, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Dallas on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 12,
+                "thought": "Thought 12: Dallas no flight. Need flight from Punta Gorda to Houston on 2022-03-13.",
+                "action": "Action 12: FlightSearch[Punta Gorda, Houston, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Houston on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 13,
+                "thought": "Thought 13: Thought 13: Need flight from Punta Gorda to Dallas on 2022-03-13.",
+                "action": "Action 13: FlightSearch[Punta Gorda, Dallas, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Dallas on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 14,
+                "thought": "Thought 14: Houston flight exist. Search Houston flight again to write Notebook.",
+                "action": "Action 14: FlightSearch[Punta Gorda, Houston, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Houston on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 15,
+                "thought": "Thought 15: Houston has no flight. Check flight to Dallas on 2022-03-13.",
+                "action": "Action 15: FlightSearch[Punta Gorda, Dallas, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Dallas on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 16,
+                "thought": "Thought 16: Dallas has no flight. Houston flight exists. Re-search Houston flight to write into Notebook.",
+                "action": "Action 16: FlightSearch[Punta Gorda, Houston, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Houston on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 17,
+                "thought": "Thought 17: No flight to Houston. Check flight from Punta Gorda to Amarillo on 2022-03-13.",
+                "action": "Action 17: FlightSearch[Punta Gorda, Amarillo, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Amarillo on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 18,
+                "thought": "Thought 18: Need flight from Punta Gorda to Houston on 2022-03-13. Re-search to record in Notebook.",
+                "action": "Action 18: FlightSearch[Punta Gorda, Houston, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Houston on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 19,
+                "thought": "Thought 19: No flight to Houston. Check flight to Harlingen from Punta Gorda on 2022-03-13.",
+                "action": "Action 19: FlightSearch[Punta Gorda, Harlingen, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Harlingen on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 20,
+                "thought": "Thought 20: Harlingen has no flight. Check flight from Punta Gorda to Houston on 2022-03-13.",
+                "action": "Action 20: FlightSearch[Punta Gorda, Houston, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Houston on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 21,
+                "thought": "Thought 21: No flight Punta Gorda to Houston. Check flight to Lubbock on 2022-03-13.",
+                "action": "Action 21: FlightSearch[Punta Gorda, Lubbock, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Lubbock on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 22,
+                "thought": "Thought 22: Need flight from Punta Gorda to Houston on 2022-03-13. Search and save to Notebook.",
+                "action": "Action 22: FlightSearch[Punta Gorda, Houston, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Houston on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 23,
+                "thought": "Thought 23: No flight to Houston. Check flight from Punta Gorda to Corpus Christi on 2022-03-13.",
+                "action": "Action 23: FlightSearch[Punta Gorda, Corpus Christi, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Corpus Christi on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 24,
+                "thought": "Thought 24: No flight to Corpus Christi. Re-search flight from Punta Gorda to Houston on 2022-03-13 to store in Notebook.",
+                "action": "Action 24: FlightSearch[Punta Gorda, Houston, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Houston on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 25,
+                "thought": "Thought 25: Need flight from Punta Gorda to Brownsville on 2022-03-13.",
+                "action": "Action 25: FlightSearch[Punta Gorda, Brownsville, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Brownsville on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 26,
+                "thought": "Thought 26: No flight to Brownsville. Re-search flight from Punta Gorda to Houston on 2022-03-13 to store in Notebook.",
+                "action": "Action 26: FlightSearch[Punta Gorda, Houston, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Houston on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 27,
+                "thought": "Thought 27: Need flight from Punta Gorda to College Station on 2022-03-13.",
+                "action": "Action 27: FlightSearch[Punta Gorda, College Station, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to College Station on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 28,
+                "thought": "Thought 28: Need flight from Punta Gorda to Killeen on 2022-03-13.",
+                "action": "Action 28: FlightSearch[Punta Gorda, Killeen, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Killeen on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 29,
+                "thought": "Thought 29: No flight to Killeen. Re-search flight from Punta Gorda to Houston on 2022-03-13.",
+                "action": "Action 29: FlightSearch[Punta Gorda, Houston, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Houston on 2022-03-13.",
+                "state": "Successful"
+            },
+            {
+                "step": 30,
+                "thought": "Thought 30: Need flight from Punta Gorda to Abilene on 2022-03-13.",
+                "action": "Action 30: FlightSearch[Punta Gorda, Abilene, 2022-03-13]",
+                "observation": "There is no flight from Punta Gorda to Abilene on 2022-03-13.",
+                "state": "Successful"
+            }
+        ]
+    }
+]

@@ -1,0 +1,18 @@
+SCRIPT ĐÃ DÙNG KHI CHẠY DEEPSEEK (30/11/2026, 14:36–14:40)
+Lệnh đã chạy:
+  powershell -ExecutionPolicy Bypass -File D:\TravelPlanner_retry\scripts\chay_thu_2_cau_deepseek_giong_gemini.ps1
+
+Đường đi của mỗi lời gọi model:
+  code gốc TravelPlanner -> proxy_doi_model.py (127.0.0.1:18110) -> ghi_nguyen_van.py (127.0.0.1:18111) -> OpenRouter -> DeepSeek
+  rồi câu trả lời quay về đúng đường đó.
+
+5 file trong gói:
+  chay_thu_2_cau_deepseek_giong_gemini.ps1  script điều khiển (thay cho chay_lai_goc.ps1 của lượt Gemini)
+  proxy_doi_model.py     proxy của lượt Gemini, KHÔNG sửa (đổi tên model, gắn key, cắt ở '
+' và 256 token như API OpenAI)
+  ghi_nguyen_van.py      trạm ghi MỚI: ghi nguyên văn yêu cầu + câu trả lời; kiểu B bỏ stop/max_tokens trước khi gửi
+  chay_song_song.py      lượt Gemini dùng, KHÔNG sửa: chạy ReactAgent của code gốc cho từng câu
+  bao_cao_bang_chung_2_cau.py  chạy cuối cùng, chỉ đọc log để tạo báo cáo
+Code gốc không nằm trong gói: OSU-NLP-Group/TravelPlanner, commit 98f73a461676cec96ee24eaf28476e6a0e5bf91e, không sửa dòng nào
+  (https://github.com/OSU-NLP-Group/TravelPlanner/tree/98f73a461676cec96ee24eaf28476e6a0e5bf91e).
+SHA256.txt: mã băm từng file; báo cáo tạo tự động lúc 14:40 đã ghi mã băm của 4 file chạy, trùng với file trong gói.

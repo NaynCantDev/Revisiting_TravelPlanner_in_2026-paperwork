@@ -1,0 +1,27 @@
+BẰNG CHỨNG LƯỢT CHẠY THỬ DEEPSEEK V4.1 FLASH - 30/11/2026 12:35-12:40
+Lệnh anh chạy: powershell -ExecutionPolicy Bypass -File D:\TravelPlanner_retry\scripts\chay_deepseek.ps1 -Buoc thu
+(3 câu validation: 1 = easy 3 ngày, 81 = medium 5 ngày, 161 = hard 7 ngày; pipeline two-stage gốc, nhánh GPT-4: stop '\n')
+
+CÁCH CHỤP
+- Ảnh 1-7: chính cửa sổ PowerShell anh đã chạy (PID 22144, mở lúc 12:35:35). Cửa sổ đang cuộn xuống vùng trống dưới phần
+  chữ (dòng 193-222) nên nhìn đen. Tôi chỉ dời vùng đang xem (SetConsoleWindowInfo, giống kéo thanh cuộn; không gõ phím,
+  không chạy lại gì) tới các dòng 0, 28, 56, 84, 112, 140, 161, rồi chụp màn hình từng đoạn. Các đoạn gối nhau vài dòng,
+  phủ hết dòng 0-190 (toàn bộ nội dung cửa sổ). Sau khi chụp, cửa sổ để ở đoạn cuối (dòng 161-190).
+- Ảnh 8: một cửa sổ PowerShell mới tôi mở để in (chỉ đọc) log proxy ket_qua_deepseek\proxy_thu_validation.jsonl bằng
+  xem_log_proxy_thu.py (thư mục này). In chữ không dấu vì font mặc định của cửa sổ mới thiếu một số ký tự tiếng Việt.
+- noi_dung_cua_so_12h35_doc_tu_bo_dem.txt: toàn bộ chữ trong cửa sổ 12:35 (đọc thẳng bộ đệm console, chỉ đọc), để tìm/chép.
+
+THƯ MỤC
+- anh_goc\      : ảnh chụp nguyên trạng, không sửa.
+- anh_danh_dau\ : bản sao có dải chú thích NỐI THÊM phía trên (không che nội dung) và khung màu:
+                  ĐỎ = vấn đề, VÀNG = phản hồi của code gốc / số liệu, XANH = phần đã sửa được. Tạo bằng danh_dau_anh.py.
+
+ĐIỂM CHÍNH
+- 24/24 lời gọi HTTP 200 từ Fireworks, không câu nào rỗng: lỗi lượt 12:07 (stop gửi lên làm trả lời rỗng) đã hết.
+- DeepSeek suy nghĩ 2.227-7.358 token mỗi lời gọi rồi viết cả chuỗi Thought/Action/Observation dài 3.369-8.386 ký tự,
+  luôn bắt đầu lại từ "Thought 1:". Code gốc (stop '\n') chỉ nhận dòng đầu (30-171 ký tự), nên khi hỏi "Action N:" nó nhận
+  được một câu "Thought ...", hoặc "Action 2: CitySearch[New York]" (lặp nhãn, regex gốc ^(\w+)\[(.+)\]$ không khớp).
+- 12/12 Action không hợp lệ -> code gốc dừng mỗi câu sau 3 lần sai ("invalidAction early stop due to 3 max retries.")
+  -> 3/3 câu không có plan. Tiền lượt thử 0,0751 USD; tổng key 0,1203 / 5 USD.
+- Log proxy KHÔNG ghi nội dung câu trả lời (chỉ ghi độ dài), nên "câu trả lời nhiều dòng" được chứng minh bằng độ dài gốc
+  so với phần giữ lại và cat_stop=True. Muốn có nguyên văn câu trả lời thì phải gọi lại 1 lần (khoảng 0,003 USD).

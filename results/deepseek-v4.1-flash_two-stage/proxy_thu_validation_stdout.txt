@@ -1,0 +1,3 @@
+proxy: tiền đã tiêu trước khi bật: theo log 0.0000 USD, theo OpenRouter 0.045214224 USD
+proxy: 127.0.0.1:18084 -> https://openrouter.ai/api/v1 | model -> deepseek/deepseek-v4.1-flash-1017 | suy nghĩ medium | nhà cung cấp fireworks | đã tiêu trước đó 0.0452 USD / hạn mức 4.5 USD | log D:\TravelPlanner_retry\ket_qua_deepseek\proxy_thu_validation.jsonl
+proxy: stop KHÔNG gửi lên, cắt ở máy=True | dừng khi 10 trả lời rỗng liên tiếp

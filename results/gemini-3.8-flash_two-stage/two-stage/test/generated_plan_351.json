@@ -1,0 +1,141 @@
+[
+    {
+        "travelplanner-via-gpt-4-branch_two-stage_results_logs": "\nThought 1: Need outbound flights Baltimore to Syracuse on 2022-03-04. Check flights.\nAction 1: FlightSearch[Baltimore, Syracuse, 2022-03-04]\nObservation 1: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 2: Outbound flight options found. Write to Notebook.\nAction 2: NotebookWrite[Flights from Baltimore to Syracuse on 2022-03-04]\nObservation 2: The information has been recorded in Notebook, and its index is 0.\nThought 3: Need return flight Syracuse to Baltimore on 2022-03-06. Check flights.\nAction 3: FlightSearch[Syracuse, Baltimore, 2022-03-06]\nObservation 3: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 4: Return flights found. Record in Notebook.\nAction 4: NotebookWrite[Flights from Syracuse to Baltimore on 2022-03-06]\nObservation 4: The information has been recorded in Notebook, and its index is 1.\nThought 5: Need hotel in Syracuse. Search accommodations.\nAction 5: AccommodationSearch[Syracuse]\nObservation 5: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 6: Accommodations in Syracuse found. Record in Notebook.\nAction 6: NotebookWrite[Accommodations in Syracuse]\nObservation 6: The information has been recorded in Notebook, and its index is 2.\nThought 7: Need restaurants in Syracuse. Search restaurants.\nAction 7: RestaurantSearch[Syracuse]\nObservation 7: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 8: Restaurants in Syracuse found. Record in Notebook.\nAction 8: NotebookWrite[Restaurants in Syracuse]\nObservation 8: The information has been recorded in Notebook, and its index is 3.\nThought 9: Need attractions in Syracuse. Search attractions.\nAction 9: AttractionSearch[Syracuse]\nObservation 9: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 10: Attractions in Syracuse found. Record in Notebook.\nAction 10: NotebookWrite[Attractions in Syracuse]\nObservation 10: The information has been recorded in Notebook, and its index is 4.\nThought 11: Need ground transport options between Baltimore and Syracuse. Check driving distance.\nAction 11: GoogleDistanceMatrix[Baltimore, Syracuse, self-driving]\nObservation 11: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 12: Self-driving information found. Record in Notebook.\nAction 12: NotebookWrite[Self-driving from Baltimore to Syracuse]\nObservation 12: The information has been recorded in Notebook, and its index is 5.\nThought 13: Need taxi info Baltimore to Syracuse. Check taxi.\nAction 13: GoogleDistanceMatrix[Baltimore, Syracuse, taxi]\nObservation 13: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 14: Taxi info found. Record in Notebook.\nAction 14: NotebookWrite[Taxi from Baltimore to Syracuse]\nObservation 14: The information has been recorded in Notebook, and its index is 6.\nThought 15: Need return ground transport Syracuse to Baltimore. Check driving distance.\nAction 15: GoogleDistanceMatrix[Syracuse, Baltimore, self-driving]\nObservation 15: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 16: Return self-driving info found. Record in Notebook.\nAction 16: NotebookWrite[Self-driving from Syracuse to Baltimore]\nObservation 16: The information has been recorded in Notebook, and its index is 7.\nThought 17: Need return taxi Syracuse to Baltimore. Check taxi.\nAction 17: GoogleDistanceMatrix[Syracuse, Baltimore, taxi]\nObservation 17: Masked due to limited length. Make sure the data has been written in Notebook.\nThought 18: Return taxi info found. Record in Notebook.\nAction 18: NotebookWrite[Taxi from Syracuse to Baltimore]\nObservation 18: The information has been recorded in Notebook, and its index is 8.\nThought 19: All required info gathered in Notebook. Plan trip with Planner.\nAction 19: Planner[Please organize a travel itinerary for a 3-day trip from Baltimore to Syracuse for 2 people, visiting one city, from March 4th to March 6th, 2022. We have a budget of $2,300 for this trip. The places we stay should allow pets.]\nObservation 19: Day 1:\nCurrent City: from Baltimore to Syracuse\nTransportation: Flight Number: F3968000, from Baltimore to Syracuse, Departure Time: 11:56, Arrival Time: 13:02\nBreakfast: -\nAttraction: Erie Canal Museum, Syracuse\nLunch: Silantro Fil-Mex, Syracuse\nDinner: Tucanos, Syracuse\nAccommodation: Chill Vibes in Beautiful Fort Greene, Syracuse\n\nDay 2:\nCurrent City: Syracuse\nTransportation: -\nBreakfast: Cafe Coffee Day, Syracuse\nAttraction: Museum of Science & Technology, Syracuse;Everson Museum of Art, Syracuse.\nLunch: Mezzaluna, Syracuse\nDinner: Barbeque Nation, Syracuse\nAccommodation: Chill Vibes in Beautiful Fort Greene, Syracuse\n\nDay 3:\nCurrent City: from Syracuse to Baltimore\nTransportation: Flight Number: F3996664, from Syracuse to Baltimore, Departure Time: 17:03, Arrival Time: 18:12\nBreakfast: Haldiram's, Syracuse\nAttraction: Rosamond Gifford Zoo, Syracuse.\nLunch: Taqueria Del Sol, Syracuse\nDinner: -\nAccommodation: -",
+        "travelplanner-via-gpt-4-branch_two-stage_results": "Day 1:\nCurrent City: from Baltimore to Syracuse\nTransportation: Flight Number: F3968000, from Baltimore to Syracuse, Departure Time: 11:56, Arrival Time: 13:02\nBreakfast: -\nAttraction: Erie Canal Museum, Syracuse\nLunch: Silantro Fil-Mex, Syracuse\nDinner: Tucanos, Syracuse\nAccommodation: Chill Vibes in Beautiful Fort Greene, Syracuse\n\nDay 2:\nCurrent City: Syracuse\nTransportation: -\nBreakfast: Cafe Coffee Day, Syracuse\nAttraction: Museum of Science & Technology, Syracuse;Everson Museum of Art, Syracuse.\nLunch: Mezzaluna, Syracuse\nDinner: Barbeque Nation, Syracuse\nAccommodation: Chill Vibes in Beautiful Fort Greene, Syracuse\n\nDay 3:\nCurrent City: from Syracuse to Baltimore\nTransportation: Flight Number: F3996664, from Syracuse to Baltimore, Departure Time: 17:03, Arrival Time: 18:12\nBreakfast: Haldiram's, Syracuse\nAttraction: Rosamond Gifford Zoo, Syracuse.\nLunch: Taqueria Del Sol, Syracuse\nDinner: -\nAccommodation: -",
+        "travelplanner-via-gpt-4-branch_two-stage_action_logs": [
+            {
+                "step": 1,
+                "thought": "Thought 1: Need outbound flights Baltimore to Syracuse on 2022-03-04. Check flights.",
+                "action": "Action 1: FlightSearch[Baltimore, Syracuse, 2022-03-04]",
+                "observation": "Flight Number  Price DepTime ArrTime ActualElapsedTime FlightDate OriginCityName DestCityName  Distance\n     F3968000    130   11:56   13:02 1 hours 6 minutes 2022-03-04      Baltimore     Syracuse     273.0\n     F3968001     98   14:50   15:50 1 hours 0 minutes 2022-03-04      Baltimore     Syracuse     273.0\n     F3968002     67   21:39   22:46 1 hours 7 minutes 2022-03-04      Baltimore     Syracuse     273.0",
+                "state": "Successful"
+            },
+            {
+                "step": 2,
+                "thought": "Thought 2: Outbound flight options found. Write to Notebook.",
+                "action": "Action 2: NotebookWrite[Flights from Baltimore to Syracuse on 2022-03-04]",
+                "observation": "The information has been recorded in Notebook, and its index is 0.",
+                "state": "Successful"
+            },
+            {
+                "step": 3,
+                "thought": "Thought 3: Need return flight Syracuse to Baltimore on 2022-03-06. Check flights.",
+                "action": "Action 3: FlightSearch[Syracuse, Baltimore, 2022-03-06]",
+                "observation": "Flight Number  Price DepTime ArrTime  ActualElapsedTime FlightDate OriginCityName DestCityName  Distance\n     F3996664    128   17:03   18:12  1 hours 9 minutes 2022-03-06       Syracuse    Baltimore     273.0\n     F3996665    103   07:03   08:38 1 hours 35 minutes 2022-03-06       Syracuse    Baltimore     273.0\n     F3996666    136   15:24   16:24  1 hours 0 minutes 2022-03-06       Syracuse    Baltimore     273.0",
+                "state": "Successful"
+            },
+            {
+                "step": 4,
+                "thought": "Thought 4: Return flights found. Record in Notebook.",
+                "action": "Action 4: NotebookWrite[Flights from Syracuse to Baltimore on 2022-03-06]",
+                "observation": "The information has been recorded in Notebook, and its index is 1.",
+                "state": "Successful"
+            },
+            {
+                "step": 5,
+                "thought": "Thought 5: Need hotel in Syracuse. Search accommodations.",
+                "action": "Action 5: AccommodationSearch[Syracuse]",
+                "observation": "NAME  price       room type                                    house_rules  minimum nights  maximum occupancy  review rate number     city\n                                 The Gramercy East 1031.0 Entire home/apt                           No parties & No pets             2.0                  3                 4.0 Syracuse\n                                         Nice Room  564.0    Private room                                     No smoking             2.0                  2                 3.0 Syracuse\n               *Lovely Apt in Heart of Park Slope* 1138.0 Entire home/apt                 No pets & No children under 10            30.0                  3                 4.0 Syracuse\n              Harlem \"Hostel\" for Single Travelers 1199.0     Shared room                        No parties & No smoking             2.0                  1                 4.0 Syracuse\n      Sixth Ave Chelsea, Studio Serviced Apartment  589.0 Entire home/apt                                        No pets            30.0                  5                 2.0 Syracuse\n           Chic Apartment for rent in East Village  430.0 Entire home/apt                                        No pets             2.0                  2                 2.0 Syracuse\n   Lrg 2 BR Duplex Top 2 Flrs Terrace West Village  733.0 Entire home/apt                           No children under 10             3.0                  3                 3.0 Syracuse\n         Cozy studio basement in heart of Brooklyn  489.0    Private room    No pets & No smoking & No children under 10             2.0                  1                 4.0 Syracuse\n              Chill Vibes in Beautiful Fort Greene  518.0    Private room                                    No visitors             2.0                  2                 4.0 Syracuse\n                        Sunny 2 bedroom apartment!  201.0 Entire home/apt                           No pets & No smoking             1.0                  3                 2.0 Syracuse\n      Magnificent NYC 1 Bedroom Apt on the River!!  445.0 Entire home/apt                                        No pets            30.0                  2                 3.0 Syracuse\n                       Brooklyn Studio with a View 1168.0 Entire home/apt                                     No parties             2.0                  5                 3.0 Syracuse\n                                   Boutique Studio  162.0 Entire home/apt                                        No pets             5.0                  2                 5.0 Syracuse\n                      Bed Stuy Home Away From Home  735.0 Entire home/apt                                     No parties             1.0                  6                 2.0 Syracuse\n                   10 mins from JFK. Smoking okay.  692.0    Private room              No smoking & No children under 10             1.0                  2                 4.0 Syracuse\n                Spacious & Artsy Astoria Apartment  647.0 Entire home/apt              No parties & No children under 10             3.0                  5                 4.0 Syracuse\n                           Privet outdoor space!!!  173.0 Entire home/apt No smoking & No children under 10 & No parties            30.0                  2                 1.0 Syracuse\n1 Bedroom Condo/Kitchen Wyndham Midtown 45 Resort*  488.0    Private room                                     No parties             3.0                  1                 2.0 Syracuse\n                          Sunny, Cozy, and a View! 1137.0 Entire home/apt                                     No smoking             2.0                  9                 4.0 Syracuse\n    SHOOTS ONLY - Huge Artist loft in Williamsburg  526.0 Entire home/apt                                        No pets             1.0                  2                 4.0 Syracuse\n                           A Crown Heights Holiday  828.0    Private room                                        No pets             1.0                  2                 3.0 Syracuse",
+                "state": "Successful"
+            },
+            {
+                "step": 6,
+                "thought": "Thought 6: Accommodations in Syracuse found. Record in Notebook.",
+                "action": "Action 6: NotebookWrite[Accommodations in Syracuse]",
+                "observation": "The information has been recorded in Notebook, and its index is 2.",
+                "state": "Successful"
+            },
+            {
+                "step": 7,
+                "thought": "Thought 7: Need restaurants in Syracuse. Search restaurants.",
+                "action": "Action 7: RestaurantSearch[Syracuse]",
+                "observation": "Name  Average Cost                                Cuisines  Aggregate Rating     City\n                Silantro Fil-Mex            29  Chinese, BBQ, Mediterranean, Fast Food               4.9 Syracuse\n                Taqueria Del Sol            61 Pizza, BBQ, Fast Food, Chinese, Seafood               4.1 Syracuse\n                         Tucanos            36                    Pizza, BBQ, Desserts               4.0 Syracuse\n                         Mx Corn            80              Tea, Mexican, BBQ, Seafood               0.0 Syracuse\n                       Taco Bell            40         Bakery, American, Cafe, Seafood               3.8 Syracuse\n   Darjeeling Kanchanjanga Momos           100      Tea, Italian, BBQ, Indian, Seafood               2.9 Syracuse\n                  Raj Restaurant            61             French, Bakery, Indian, BBQ               3.1 Syracuse\n                    Food Ka Adda            78        Tea, Indian, American, Fast Food               0.0 Syracuse\n                       Mezzaluna            41      Pizza, Indian, Desserts, Fast Food               3.8 Syracuse\n                       Checker's            90   Tea, Italian, French, Fast Food, Cafe               4.0 Syracuse\n                   Bikaner Rasoi            43  Desserts, Pizza, Cafe, Indian, Seafood               0.0 Syracuse\n                 Cafe Coffee Day            16                          Tea, Cafe, BBQ               3.1 Syracuse\n                 Barbeque Nation            85             Tea, Chinese, American, BBQ               4.0 Syracuse\n                        Raahgiri            95 Desserts, Tea, Mexican, Bakery, Seafood               3.2 Syracuse\n                  Himalaya Dhaba            77         Mexican, Bakery, BBQ, Fast Food               2.6 Syracuse\nKG Confectionery and Pastry Shop            21            Tea, Cafe, Desserts, Seafood               0.0 Syracuse\n                       The Pindi            81                 Pizza, Indian, Desserts               3.5 Syracuse\n                      Haldiram's            43                  Tea, French, BBQ, Cafe               3.8 Syracuse\n      Muradabadi Chicken Biryani            10               Cafe, American, Fast Food               3.3 Syracuse\n                 Mughlaai Daawat            96              Tea, Mexican, BBQ, Italian               2.9 Syracuse\n                         Just In            94          Desserts, Indian, BBQ, Italian               0.0 Syracuse\n                 Bhardwaj Bakery            21                  Tea, Cafe, Bakery, BBQ               0.0 Syracuse\n           Shree Balaji Caterers            46              Chinese, Desserts, Seafood               0.0 Syracuse\n                    Food Factory            13                     Tea, Pizza, Seafood               3.0 Syracuse\n                    Baker's Byte            82                 Cafe, Desserts, Seafood               3.3 Syracuse\n             Mummy's Food Corner            30                          Pizza, Seafood               0.0 Syracuse\n                         Foodies            45                        Pizza, Fast Food               0.0 Syracuse\n              Foodland by Orchid            95             Tea, Indian, BBQ, Fast Food               2.9 Syracuse\n                     Chanda Food            82    Fast Food, Bakery, Desserts, Italian               3.6 Syracuse\n                  Domino's Pizza            36   Mexican, Bakery, BBQ, Fast Food, Cafe               2.3 Syracuse",
+                "state": "Successful"
+            },
+            {
+                "step": 8,
+                "thought": "Thought 8: Restaurants in Syracuse found. Record in Notebook.",
+                "action": "Action 8: NotebookWrite[Restaurants in Syracuse]",
+                "observation": "The information has been recorded in Notebook, and its index is 3.",
+                "state": "Successful"
+            },
+            {
+                "step": 9,
+                "thought": "Thought 9: Need attractions in Syracuse. Search attractions.",
+                "action": "Action 9: AttractionSearch[Syracuse]",
+                "observation": "Name  Latitude  Longitude                                       Address          Phone                                                Website     City\n              Erie Canal Museum 43.050679 -76.148829      318 Erie Blvd E, Syracuse, NY 13202, USA (315) 471-0593                           https://eriecanalmuseum.org/ Syracuse\n           Rosamond Gifford Zoo 43.043324 -76.181074    1 Conservation Pl, Syracuse, NY 13204, USA (315) 435-8511                     http://www.rosamondgiffordzoo.org/ Syracuse\n Museum of Science & Technology 43.047098 -76.155591    500 S Franklin St, Syracuse, NY 13202, USA (315) 425-9068                                   http://www.most.org/ Syracuse\n          Everson Museum of Art 43.044723 -76.146742      401 Harrison St, Syracuse, NY 13202, USA (315) 474-6064                                http://www.everson.org/ Syracuse\nOnondaga Historical Association 43.047883 -76.149205    321 Montgomery St, Syracuse, NY 13202, USA (315) 428-1864                             http://www.cnyhistory.org/ Syracuse\n             Museum Of Intrigue 43.067310 -76.171001  9658 Destiny USA Dr, Syracuse, NY 13204, USA (855) 653-7227                      https://www.museumofintrigue.com/ Syracuse\n            WonderWorks Destiny 43.067390 -76.172567  9090 Destiny USA Dr, Syracuse, NY 13204, USA (315) 466-7700              http://www.wonderworksonline.com/destiny/ Syracuse\n                  Thornden Park 43.042096 -76.126668     Thornden Park Dr, Syracuse, NY 13210, USA (315) 473-4330                            http://www.syrgov.net/parks Syracuse\n                5 Wits Syracuse 43.068467 -76.171663 10351 Destiny USA Dr, Syracuse, NY 13204, USA (315) 988-4001                                 http://www.5-wits.com/ Syracuse\n         E.M. Mills Rose Garden 43.039023 -76.127891     Thornden Park Dr, Syracuse, NY 13210, USA (315) 473-4330                        http://syracuserosesociety.org/ Syracuse\n                  Onondaga Park 43.028545 -76.162713     655 Onondaga Ave, Syracuse, NY 13207, USA (315) 469-3464                                                Unknown Syracuse\n                   Elmwood Park 43.018720 -76.166893     919 Glenwood Ave, Syracuse, NY 13207, USA (315) 473-4330           http://www.syrgov.net/parks/elmwoodPark.html Syracuse\n                    Burnet Park 43.042277 -76.183934                       Syracuse, NY 13204, USA (315) 473-4330                                                Unknown Syracuse\n                 Clinton Square 43.051078 -76.152929       161 Genesee St, Syracuse, NY 13202, USA (315) 423-0129                                                Unknown Syracuse\n              Taste of Syracuse 43.050861 -76.152883    1000 S Clinton St, Syracuse, NY 13202, USA        Unknown                                                Unknown Syracuse\n                     Barry Park 43.029120 -76.117136       Meadowbrook Dr, Syracuse, NY 13210, USA (315) 473-4330 https://syracuseparksconservancy.org/parks/barry-park/ Syracuse\n            Upper Onondaga Park 43.026974 -76.165197     655 Onondaga Ave, Syracuse, NY 13207, USA (315) 473-4330     http://www.syrgov.net/parks/onondagaParkUpper.html Syracuse\n                    Salt Museum 43.099756 -76.206820         106 Lake Dr, Liverpool, NY 13088, USA (315) 453-6712        http://www.onondagacountyparks.com/salt-museum/ Syracuse\n           Franklin Square Park 43.056939 -76.157124         101 Solar St, Syracuse, NY 13204, USA (315) 473-4330                                                Unknown Syracuse\n      Community Folk Art Center 43.047247 -76.139081     805 E Genesee St, Syracuse, NY 13210, USA (315) 442-2230                    https://communityfolkartcenter.org/ Syracuse",
+                "state": "Successful"
+            },
+            {
+                "step": 10,
+                "thought": "Thought 10: Attractions in Syracuse found. Record in Notebook.",
+                "action": "Action 10: NotebookWrite[Attractions in Syracuse]",
+                "observation": "The information has been recorded in Notebook, and its index is 4.",
+                "state": "Successful"
+            },
+            {
+                "step": 11,
+                "thought": "Thought 11: Need ground transport options between Baltimore and Syracuse. Check driving distance.",
+                "action": "Action 11: GoogleDistanceMatrix[Baltimore, Syracuse, self-driving]",
+                "observation": "self-driving, from Baltimore to Syracuse, duration: 5 hours 10 mins, distance: 534 km, cost: 26",
+                "state": "Successful"
+            },
+            {
+                "step": 12,
+                "thought": "Thought 12: Self-driving information found. Record in Notebook.",
+                "action": "Action 12: NotebookWrite[Self-driving from Baltimore to Syracuse]",
+                "observation": "The information has been recorded in Notebook, and its index is 5.",
+                "state": "Successful"
+            },
+            {
+                "step": 13,
+                "thought": "Thought 13: Need taxi info Baltimore to Syracuse. Check taxi.",
+                "action": "Action 13: GoogleDistanceMatrix[Baltimore, Syracuse, taxi]",
+                "observation": "taxi, from Baltimore to Syracuse, duration: 5 hours 10 mins, distance: 534 km, cost: 534",
+                "state": "Successful"
+            },
+            {
+                "step": 14,
+                "thought": "Thought 14: Taxi info found. Record in Notebook.",
+                "action": "Action 14: NotebookWrite[Taxi from Baltimore to Syracuse]",
+                "observation": "The information has been recorded in Notebook, and its index is 6.",
+                "state": "Successful"
+            },
+            {
+                "step": 15,
+                "thought": "Thought 15: Need return ground transport Syracuse to Baltimore. Check driving distance.",
+                "action": "Action 15: GoogleDistanceMatrix[Syracuse, Baltimore, self-driving]",
+                "observation": "self-driving, from Syracuse to Baltimore, duration: 5 hours 8 mins, distance: 535 km, cost: 26",
+                "state": "Successful"
+            },
+            {
+                "step": 16,
+                "thought": "Thought 16: Return self-driving info found. Record in Notebook.",
+                "action": "Action 16: NotebookWrite[Self-driving from Syracuse to Baltimore]",
+                "observation": "The information has been recorded in Notebook, and its index is 7.",
+                "state": "Successful"
+            },
+            {
+                "step": 17,
+                "thought": "Thought 17: Need return taxi Syracuse to Baltimore. Check taxi.",
+                "action": "Action 17: GoogleDistanceMatrix[Syracuse, Baltimore, taxi]",
+                "observation": "taxi, from Syracuse to Baltimore, duration: 5 hours 8 mins, distance: 535 km, cost: 535",
+                "state": "Successful"
+            },
+            {
+                "step": 18,
+                "thought": "Thought 18: Return taxi info found. Record in Notebook.",
+                "action": "Action 18: NotebookWrite[Taxi from Syracuse to Baltimore]",
+                "observation": "The information has been recorded in Notebook, and its index is 8.",
+                "state": "Successful"
+            },
+            {
+                "step": 19,
+                "thought": "Thought 19: All required info gathered in Notebook. Plan trip with Planner.",
+                "action": "Action 19: Planner[Please organize a travel itinerary for a 3-day trip from Baltimore to Syracuse for 2 people, visiting one city, from March 4th to March 6th, 2022. We have a budget of $2,300 for this trip. The places we stay should allow pets.]",
+                "observation": "Day 1:\nCurrent City: from Baltimore to Syracuse\nTransportation: Flight Number: F3968000, from Baltimore to Syracuse, Departure Time: 11:56, Arrival Time: 13:02\nBreakfast: -\nAttraction: Erie Canal Museum, Syracuse\nLunch: Silantro Fil-Mex, Syracuse\nDinner: Tucanos, Syracuse\nAccommodation: Chill Vibes in Beautiful Fort Greene, Syracuse\n\nDay 2:\nCurrent City: Syracuse\nTransportation: -\nBreakfast: Cafe Coffee Day, Syracuse\nAttraction: Museum of Science & Technology, Syracuse;Everson Museum of Art, Syracuse.\nLunch: Mezzaluna, Syracuse\nDinner: Barbeque Nation, Syracuse\nAccommodation: Chill Vibes in Beautiful Fort Greene, Syracuse\n\nDay 3:\nCurrent City: from Syracuse to Baltimore\nTransportation: Flight Number: F3996664, from Syracuse to Baltimore, Departure Time: 17:03, Arrival Time: 18:12\nBreakfast: Haldiram's, Syracuse\nAttraction: Rosamond Gifford Zoo, Syracuse.\nLunch: Taqueria Del Sol, Syracuse\nDinner: -\nAccommodation: -",
+                "state": "Successful"
+            }
+        ]
+    }
+]

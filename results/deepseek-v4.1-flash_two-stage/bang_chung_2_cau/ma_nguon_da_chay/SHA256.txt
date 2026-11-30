@@ -1,0 +1,16 @@
+SHA-256 day du cua cac file trong goi (tinh luc 30/11/2026 18:21), kem gio sua lan cuoi:
+
+8b4660cec9c0cf664bd047703f7942c1e88a98339b678d81f4db53d7189c24e2  chay_thu_2_cau_deepseek_giong_gemini.ps1   (sua lan cuoi 30/11/2026 14:32)
+9c6cf6f3b043ffd24bfbd91e702b38af4f1fb6f43a0e267135e93bcd4e1f0e7b  ghi_nguyen_van.py   (sua lan cuoi 30/11/2026 14:29)
+c2a1e7772b3b1e81bc5b9b83d20e1ce7c90d1358414688a730c1fbbee3e9048a  proxy_doi_model.py   (sua lan cuoi 28/11/2026 10:25)
+b4b6f0f6b091b08f7ad8805665d0ab8222b71a109184e56a7698fd3bf5e721db  chay_song_song.py   (sua lan cuoi 28/11/2026 12:20)
+5093262bfc78a39da7218453c4fce529ef30a5e6e661aaf79674eae66726dcd0  bao_cao_bang_chung_2_cau.py   (sua lan cuoi 30/11/2026 14:31)
+5b6f3114fb6d1991c6c2e37eec4ea6e241463224e13e43064ee41b7c16081ac4  chay_lai_goc.ps1   (sua lan cuoi 29/11/2026 17:56)
+4de7ecf9791300d666ae7344f73dfa5b58208dc5a34efdf930874d43851ad539  xem_toan_bo_suy_nghi.py   (sua lan cuoi 30/11/2026 18:06)
+82ebd364eaad40f699ed7207f261f76a2ea4038fcac985c2442d104c561f02b9  xem_dong_1_kieu_A.py   (sua lan cuoi 30/11/2026 17:50)
+8f3760a11df8d5bbb6f6929ec963f31508ace31ef02d24e1c3cb339311e501f9  bang_chung_bia_observation.py   (sua lan cuoi 30/11/2026 17:44)
+
+Bao cao BAO_CAO_BANG_CHUNG.html (tao tu dong luc 14:40 ngay sau luot chay) da ghi 16 ky tu dau SHA-256 cua 4 file chinh:
+  chay_song_song.py b4b6f0f6b091b08f; proxy_doi_model.py c2a1e7772b3b1e81; ghi_nguyen_van.py 9c6cf6f3b043ffd2;
+  chay_thu_2_cau_deepseek_giong_gemini.ps1 8b4660cec9c0cf66  -> trung voi cac file trong goi nay.
+Tu kiem: Get-FileHash <ten file>   (PowerShell, mac dinh SHA256)

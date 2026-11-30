@@ -1,0 +1,49 @@
+MÃ NGUỒN ĐÃ DÙNG Ở LƯỢT CHẠY THỬ 2 CÂU DEEPSEEK (30/11/2026, 14:36–14:40) – ĐỂ KIỂM TÍNH TRUNG THỰC
+
+1. LUỒNG CHẠY (mỗi lời gọi model đi đúng đường này)
+   code gốc TravelPlanner (commit 98f73a4, không sửa)
+     -> proxy_doi_model.py   (proxy của lượt Gemini, không sửa từ 28/11)
+     -> ghi_nguyen_van.py    (trạm ghi, viết mới 30/11)
+     -> OpenRouter (deepseek/deepseek-v4.1-flash-1017)
+     -> câu trả lời quay về theo đúng đường đó.
+   Lệnh đã chạy: powershell -ExecutionPolicy Bypass -File D:\TravelPlanner_retry\scripts\chay_thu_2_cau_deepseek_giong_gemini.ps1
+
+2. MỖI FILE LÀM GÌ / KHÔNG LÀM GÌ
+   chay_thu_2_cau_deepseek_giong_gemini.ps1
+     Bật trạm ghi và proxy, chạy chay_song_song.py cho câu 1 và câu 81 (2 kiểu A, B), rồi tạo báo cáo.
+     Để chỉ chạy 2 câu, các câu khác được đánh dấu "BO_QUA" trong thư mục kết quả RIÊNG của lượt này (chay_song_song.py bỏ qua câu đã có kết quả).
+     Không sửa code gốc, không sửa câu trả lời của model.
+   chay_song_song.py  (lượt Gemini đã dùng, không sửa)
+     Gọi đúng ReactAgent của code gốc cho từng câu; chỉ thêm chạy song song và chạy tiếp.
+   proxy_doi_model.py  (lượt Gemini đã dùng, không sửa)
+     Đổi tên model, ép stream=false, gắn key, rồi cắt câu trả lời ở '\n' đầu tiên và ở 256 token — đúng như API OpenAI làm với
+     stop ['\n'] và max_tokens 256 mà code gốc gửi. Không sửa chữ nào khác.
+   ghi_nguyen_van.py  (mới)
+     Ghi nguyên văn yêu cầu và JSON OpenRouter trả về vào ghi_nguyen_van.jsonl; câu trả lời được chuyển về NGUYÊN BYTE (r.content).
+     Kiểu A: không sửa gì. Kiểu B: bỏ 2 trường stop và max_tokens trước khi gửi lên (như 9router đã bỏ qua ở lượt Gemini),
+     và ghi rõ đã bỏ gì vào trường "da_bo" của từng dòng log. Không ghi key (header Authorization chỉ chuyển tiếp).
+   bao_cao_bang_chung_2_cau.py, xem_toan_bo_suy_nghi.py, xem_dong_1_kieu_A.py, bang_chung_bia_observation.py
+     Chỉ ĐỌC log, file kết quả và code gốc rồi in ra / tạo báo cáo. Không gọi model.
+     (xem_toan_bo_suy_nghi.py có gọi API /generation miễn phí của OpenRouter, chỉ để lấy số token đối chiếu.)
+   chay_lai_goc.ps1  (script lượt Gemini, kèm để so)
+     Hàm Start-Proxy / Use-Proxy / Invoke-SinhSongSong: script DeepSeek bật proxy và chạy chay_song_song.py giống hệt; chỉ khác
+     upstream (OpenRouter thay cho server 9router của chú), key (CHU_DEEPSEEK_API_KEY) và tên model.
+
+3. CHỨNG MINH ĐÚNG LÀ CÁC FILE ĐÃ CHẠY
+   SHA256.txt: mã băm SHA-256 của từng file. Báo cáo du_lieu_ghi_lai\BAO_CAO_BANG_CHUNG.html được tạo TỰ ĐỘNG lúc 14:40, ngay
+   sau lượt chạy, và đã ghi mã băm của 4 file chính; các mã đó trùng với file trong gói này.
+   Tự kiểm trong PowerShell:  Get-FileHash .\ghi_nguyen_van.py
+
+4. CODE GỐC KHÔNG BỊ SỬA
+   git_trang_thai_code_goc.txt: HEAD = 98f73a461676cec96ee24eaf28476e6a0e5bf91e (bằng nhánh main của OSU-NLP-Group/TravelPlanner),
+   git diff rỗng; git status chỉ có thư mục tạm evaluation/tmp/ do bước chấm điểm tạo ra.
+   Tự kiểm:  git -C D:\TravelPlanner_retry\TravelPlanner status
+
+5. DỮ LIỆU ĐÃ GHI (du_lieu_ghi_lai\)
+   A_dung_script_gemini\ và B_dieu_kien_nhu_9router\:
+     ghi_nguyen_van.jsonl         nguyên văn từng lời gọi (prompt + JSON trả về, gồm content, reasoning, usage, mã gen-...)
+     proxy_sinh_validation.jsonl  log của proxy_doi_model.py (độ dài trước/sau khi cắt, usage)
+     generated_plan_1.json, generated_plan_81.json   kết quả code gốc ghi ra (action_logs, scratchpad)
+   BAO_CAO_BANG_CHUNG.html: báo cáo tạo tự động.
+   Mỗi lời gọi có mã gen-... ; tra trên OpenRouter (Activity, hoặc API /api/v1/generation?id=...) để đối chiếu giờ, model,
+   nhà cung cấp và số token.

@@ -1,0 +1,1 @@
+proxy: 127.0.0.1:18080 -> http://159.223.34.167:20128/v1 | model -> travelplanner | cắt stop=True max_tokens=True | log D:\TravelPlanner_retry\ket_qua\proxy_sinh_validation.jsonl

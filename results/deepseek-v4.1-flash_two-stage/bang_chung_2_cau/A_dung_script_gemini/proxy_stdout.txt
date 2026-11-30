@@ -1,0 +1,1 @@
+proxy: 127.0.0.1:18110 -> http://127.0.0.1:18111 | model -> deepseek/deepseek-v4.1-flash-1017 | cắt stop=True max_tokens=True | log D:\TravelPlanner_retry\ket_qua_deepseek\bang_chung_2_cau\A_dung_script_gemini\proxy_sinh_validation.jsonl

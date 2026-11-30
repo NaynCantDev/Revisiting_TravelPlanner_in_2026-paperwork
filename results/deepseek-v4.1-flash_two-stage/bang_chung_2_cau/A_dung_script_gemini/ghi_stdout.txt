@@ -1,0 +1,1 @@
+ghi_nguyen_van: 127.0.0.1:18111 -> https://openrouter.ai/api/v1 | kiểu nguyen_ban | log D:\TravelPlanner_retry\ket_qua_deepseek\bang_chung_2_cau\A_dung_script_gemini\ghi_nguyen_van.jsonl

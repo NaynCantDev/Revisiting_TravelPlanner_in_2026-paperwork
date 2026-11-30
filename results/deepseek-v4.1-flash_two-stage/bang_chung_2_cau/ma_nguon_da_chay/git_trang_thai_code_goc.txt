@@ -1,0 +1,17 @@
+Trang thai code goc TravelPlanner luc dong goi (30/11/2026 18:21)
+
+git rev-parse HEAD:
+98f73a461676cec96ee24eaf28476e6a0e5bf91e
+
+git log -1 --format=%H %ad %s:
+98f73a461676cec96ee24eaf28476e6a0e5bf91e Wed Nov 18 19:31:23 2026 -0800 Document local validation and test evaluation
+
+git remote -v:
+origin	https://github.com/OSU-NLP-Group/TravelPlanner.git (fetch)
+origin	https://github.com/OSU-NLP-Group/TravelPlanner.git (push)
+
+git status --short (chi co thu muc tam evaluation/tmp/ do buoc cham tao ra):
+?? evaluation/tmp/
+
+git diff --stat HEAD (rong = khong sua dong nao cua file nao):
+(rong)
