@@ -1,0 +1,32 @@
+\section{Related Work}\label{sec:related}
+% Every number below was checked against the cited source on 2026-11-30 (see comments).
+
+\subsection{The TravelPlanner Benchmark}
+% Xie et al. (2024): two-stage vs. sole-planning (Sec. 3.5); Table 3.
+TravelPlanner~\cite{pmlr-v235-xie24j} evaluates language agents in two modes.
+In the two-stage mode, the agent collects information with tools and then writes a plan; in the sole-planning mode, the necessary information is given to the agent and only the planning step is evaluated.
+In the original study, the best final pass rate on the validation set was 0.6\% in the two-stage mode and 4.4\% in the sole-planning mode, both obtained with GPT-4-Turbo~\cite{pmlr-v235-xie24j}.
+
+\subsection{Improving Planning with External Components or Training}
+% Hao et al. (NAACL 2025) abstract: "achieves a success rate of 93.9%".
+% Gundawar et al. (2024) Sec. 4: "We achieve 20.6% final pass rate compared to 4.4% baseline"; validation (180), sole-planning.
+% Lu et al. (2025) Sec. 4.1: sole-planning setting; Table 1: validation set.
+% Zhu et al. (2025) Fig. 1: leaderboard test set, tool-use travel planning, Planner-R1 56.9%.
+Several follow-up studies raise the pass rate by adding components around the LLM.
+Hao et al.~\cite{hao-etal-2025-large} let the LLM translate a query into a constraint satisfaction problem that is solved by an SMT solver, and report a success rate of 93.9\% on TravelPlanner.
+Gundawar et al.~\cite{gundawar2024robustplanningllmmoduloframework} apply the LLM-Modulo framework, in which critics check each candidate plan and return feedback to the LLM; in the sole-planning mode on the validation set, this raises the final pass rate of GPT-4-Turbo from 4.4\% to 20.6\%.
+Lu et al.~\cite{lu2025dppm} decompose a query into sub-tasks that are planned in parallel and then merged, also in the sole-planning setting.
+Instead of adding external components, Zhu et al.~\cite{zhu2025plannerr1} train smaller models with agentic reinforcement learning; their Planner-R1 reaches a final pass rate of 56.9\% on the test leaderboard in the tool-use setting.
+These methods change the system around the model, so their results do not show how much the underlying models themselves have improved.
+
+\subsection{Evaluations of Newer Models}
+% Hao et al. (NAACL 2025) abstract: o1-preview "10% success rate given all needed information".
+% Lu et al. (2025) Table 1, Direct, validation: DeepSeek-R1 FPR 17.8.
+% Zhu et al. (2025) Fig. 1: GPT-5 (High Effort) 21.2%, GPT-o3 (High Effort) 11.3%, leaderboard test set, tool-use.
+% Zhang et al. (2026): validation split of TravelPlanner; oracle intermediate contexts; GPT-5.2, DeepSeek V3.2, Qwen3 Max, Claude Sonnet 4.5, Gemini 3 Pro; "Even the best-performing model, Gemini 3 Pro, achieves a success rate of only 43% on TravelPlanner" (plan generation).
+Newer models have so far been reported mainly as baselines in the studies above.
+When all needed information is given, OpenAI o1-preview finds a valid plan in 10\% of the cases~\cite{hao-etal-2025-large}, and DeepSeek-R1 with the Direct strategy reaches a final pass rate of 17.8\% on the validation set~\cite{lu2025dppm}.
+In the tool-use setting on the test leaderboard, GPT-5 and o3, both with high reasoning effort, reach 21.2\% and 11.3\%~\cite{zhu2025plannerr1}.
+Zhang et al.~\cite{zhang2026revisiting} take a different approach and evaluate sub-capabilities such as constraint extraction, plan generation and error correction separately, giving the model oracle intermediate context; on the plan-generation task with TravelPlanner, the best model, Gemini 3 Pro, succeeds in 43\% of the cases.
+None of these studies evaluates the models considered in this paper, and none compares different reasoning levels of the same model on the end-to-end final pass rate.
+Our study addresses this gap under the original sole-planning protocol.

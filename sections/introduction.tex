@@ -1,0 +1,43 @@
+\section{Introduction}\label{sec:intro}
+
+% P1 Benchmark. Sources: Xie et al. (2024) abstract and Sec. 3 ("nearly four million data records", "1,225 meticulously curated planning intents and reference plans"; "TravelPlanner comprises 1,225 queries in total"; test set "1,000 queries"; validation "#180").
+Planning a multi-day trip requires an agent to collect information about transportation, accommodation, dining and attractions, and to combine it into an itinerary that respects both the traveller's stated needs and implicit commonsense rules.
+TravelPlanner~\cite{pmlr-v235-xie24j} turns this setting into a benchmark for language agents.
+It provides a sandbox with tools over nearly four million data records and 1,225 curated queries with reference plans, of which 180 form the validation set and 1,000 the test set.
+Each plan is checked against user needs, termed hard constraints, and against commonsense constraints.
+
+% P2 Original results. Source: Table 3 (validation #180) and Sec. 3.5 of Xie et al. (2024).
+The original evaluation showed that this task was far beyond the language agents of the time.
+In the two-stage mode, where the agent must first gather information with tools, GPT-4-Turbo produced a plan satisfying all constraints for only 0.6\% of the validation queries~\cite{pmlr-v235-xie24j}.
+The authors therefore also introduced a sole-planning mode, which provides the necessary information directly to the agent and removes the need for tool calling.
+Even in this simplified mode, GPT-4-Turbo with the Direct strategy reached a final pass rate of 4.4\%~\cite{pmlr-v235-xie24j}.
+
+% P3 Gap. Reasoning controls: Google Doc scope (thinking_level, reasoning.effort, reasoning_effort).
+Since then, LLM providers have released models whose amount of internal reasoning can be set at inference time, for example through a thinking level or a reasoning-effort parameter.
+These models are natural candidates for a task that requires tracking many interacting constraints.
+\mention{Author's argument, not backed by a source; support with a citation or rephrase as motivation (decided 30/11: keep with mention).}
+% Gap verified against Sec. 2: o1-preview (Hao et al.), DeepSeek-R1 Direct 17.8% (Lu et al.); Zhang et al. (2026) component-level only.
+However, the sole-planning results we found cover earlier models such as o1-preview and DeepSeek-R1~\cite{hao-etal-2025-large,lu2025dppm}, and none of the studies we reviewed compares the reasoning levels of the same model on the end-to-end final pass rate (Section~\ref{sec:related}).
+Without such results, it is unclear how much of the original gap has been closed by newer models alone, without external solvers~\cite{hao-etal-2025-large}, critics~\cite{gundawar2024robustplanningllmmoduloframework} or task-specific training~\cite{zhu2025plannerr1}.
+
+% P4 This paper + RQs. Source: Google Doc, "Dan y paper > Introduction".
+This paper re-evaluates recent LLMs on TravelPlanner under the original sole-planning protocol.
+We run Gemini 3.8 Flash, GPT-6 Sol and DeepSeek-V4.1, each at a low and a high reasoning level, on the 180 validation queries with the Direct strategy, and score all plans with the official evaluator and a single fixed parser.
+\mention{DeepSeek-V4.1 is optional; remove it if it is not run.}
+We address three research questions:
+\begin{itemize}
+  \item \textbf{RQ1:} What final pass rate do current LLMs reach, compared with GPT-4-Turbo in 2024 under the same configuration?
+  \item \textbf{RQ2:} How much does a high reasoning level improve over a low one, and at what additional cost in tokens and money?
+  \item \textbf{RQ3:} Which constraints do current LLMs still violate most often, commonsense or hard constraints, and in particular the budget constraint?
+\end{itemize}
+
+% P5 Contributions. Source: Google Doc, "Dong gop". Numbers from results/.
+Our contributions are as follows.
+(1) We report updated sole-planning results for \needresult{} model configurations on the TravelPlanner validation set, placed next to the 2024 baselines (Table~\ref{tab:main}).
+(2) We quantify the effect of the reasoning level on both the final pass rate and the cost per query (Table~\ref{tab:cost}).
+(3) We analyse which constraints remain the main source of failure (Section~\ref{sec:analysis}).
+(4) We release our code and per-query results.
+\mention{Code link must be anonymised for review (e.g.\ anonymous.4open.science).}
+
+The rest of the paper is organised as follows.
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:exp} describes the experimental setup and results, and Section~\ref{sec:conclusion} concludes.

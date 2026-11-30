@@ -1,0 +1,23 @@
+\begin{abstract}
+% S1 context. Source: Xie et al. (2024), Table 3, validation (#180): GPT-4-Turbo two-stage FPR 0.6; Direct GPT-4-Turbo sole-planning FPR 4.4.
+% Terms from Xie et al. (2024): "These user needs are termed hard constraints"; "implicit commonsense constraints".
+TravelPlanner is a benchmark for real-world travel planning in which language agents must satisfy both user needs (hard constraints) and implicit commonsense constraints.
+When the benchmark was released, GPT-4-Turbo reached a final pass rate of only 0.6\% in the two-stage mode and 4.4\% in the sole-planning mode on the validation set~\cite{pmlr-v235-xie24j}.
+% S2 gap. Verified 2026-11-30 against Related Work: sole-planning results exist for o1-preview (Hao et al.) and DeepSeek-R1 (Lu et al.);
+% Zhang et al. (2026) compare Gemini 3 Pro Low/High only on component-level plan generation, not end-to-end.
+Newer large language models (LLMs) expose adjustable reasoning levels, but the sole-planning results we found cover only earlier models, and no study we reviewed compares the reasoning levels of one model on the end-to-end final pass rate.
+% S3 method. Source: Google Doc, "Pham vi thuc nghiem da chot". DeepSeek is optional (decided 30/11); name DeepSeek-V4.1 (decided 30/11).
+% DeepSeek API changelog (2026-09-10): V4.1-Flash released, API name deepseek-flash; deepseek-v4-flash now routes to V4.1-Flash.
+We re-evaluate Gemini 3.8 Flash, GPT-6 Sol, and DeepSeek-V4.1 in the sole-planning mode with the Direct strategy on the 180 validation queries, running each model at a low and a high reasoning level and scoring all plans with the official evaluator and a single fixed parser.
+\mention{DeepSeek-V4.1 is optional; remove it from S3 if it is not run. If the Pro variant is run, check whether it is V4-Pro or V4.1-Pro.}
+% S4 results. All numbers from results/table1_metrics.csv, results/table2_cost.csv, results/per_query_*.jsonl.
+The best configuration reaches a final pass rate of \needresult\%, compared with 4.4\% in 2024.
+Moving from low to high reasoning changes the final pass rate by \needresult{} points while using \needresult{} times as many tokens per query.
+Most remaining failures involve \needresult{} constraints.
+% S5 message + contribution. Contribution source: Google Doc, Introduction, "cong bo code va ket qua tung query".
+These results indicate how much of the original gap current LLMs close when all required information is provided directly to the model.
+\mention{S5 (message) is a placeholder; finalize only after the results are known.}
+We release our code and per-query results to support reproduction.
+
+\keywords{TravelPlanner \and LLM agents \and Planning \and Reasoning effort \and Benchmark re-evaluation}
+\end{abstract}

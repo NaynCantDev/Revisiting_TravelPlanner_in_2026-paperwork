@@ -1,0 +1,20 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.pdf
+# Template class files come from the Overleaf / EAI template, not from this repo
+llncs.cls
+splncs04.bst
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Local working notes with private project details (names, links): never commit
+CLAUDE.md

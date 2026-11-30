@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "academic-humanizer": {
+      "source": "AIScientists-Dev/academic-humanizer",
+      "commit": "94b88b23703bed7df507acae7d6d5876209a0cdf",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "e6f37c90f5c31da4fedea3da3ec373a53bae4f70c8d4c1d8862722d1576bd0f5"
+    }
+  }
+}

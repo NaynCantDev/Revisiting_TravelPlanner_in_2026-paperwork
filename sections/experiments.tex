@@ -1,0 +1,79 @@
+\section{Experimental Evaluation}\label{sec:exp}
+
+\subsection{Setup}\label{sec:setup}
+% Xie et al. (2024), Table A.1: Validation (#180) = 20 queries per (3/5/7-day) x (easy/medium/hard).
+% Xie et al. (2024), Sec. 3: difficulty definitions; Sec. 3.5: sole-planning setting.
+We use the official TravelPlanner data and code~\cite{pmlr-v235-xie24j}.
+All experiments are run on the validation set, which contains 180 queries: 20 queries for each combination of trip length (3, 5 or 7 days) and difficulty level (easy, medium or hard)~\cite{pmlr-v235-xie24j}.
+Easy queries are mainly constrained by a budget for a single traveller.
+Medium queries add one further hard constraint on cuisine, room type or room rule, and involve two to eight travellers.
+Hard queries additionally include a transportation preference and contain three hard constraints~\cite{pmlr-v235-xie24j}.
+
+% Repo: tools/planner/sole_planning.py passes query_data['reference_information'] and query_data['query'] to the planner;
+% Direct strategy uses agents/prompts.py planner_agent_prompt (PLANNER_INSTRUCTION) unchanged.
+We follow the sole-planning mode, in which the reference information collected for each query is given to the model together with the query, so no tool calls are needed.
+We use the Direct strategy with the original planner prompt of the benchmark, without any modification, so that the prompt is the same as in the 2024 sole-planning baselines.
+Each model and reasoning level is run once on all 180 queries.
+% HUONG_DAN_THUC_NGHIEM.md Sec. 4: temperature 0 when the API accepts it, otherwise the provider default.
+The temperature is set to 0 when the provider API accepts this parameter and is left at the provider default otherwise; the exact setting for each run is given in the caption of Table~\ref{tab:models}.
+% tools/planner/apis.py: original code uses max_tokens=4096.
+The original code limits the output to 4,096 tokens; we raise this limit to \needresult{} tokens for all configurations.
+\mention{Justify the higher output limit (reasoning tokens counted towards the limit) with the provider documentation, or remove the justification.}
+
+\subsection{Models and Reasoning Levels}\label{sec:models}
+% Google Doc, "Pham vi thuc nghiem da chot"; provider documentation retrieved 2026-11-30.
+We evaluate three recent models, each at two reasoning levels (Table~\ref{tab:models}).
+For each model, the low level is the lowest reasoning setting that the API accepts, and the high level is the setting named \emph{high}.
+For Gemini 3.8 Flash, the \emph{minimal} thinking level is not supported, so the low level is \emph{low}\footnote{\url{https://ai.google.dev/gemini-api/docs/generate-content/thinking}, accessed 30 November 2026.}.
+For GPT-6 Sol, the low level is the reasoning effort \emph{none}\footnote{\url{https://developers.openai.com/api/docs/models/gpt-6-sol}, accessed 30 November 2026.}.
+For DeepSeek-V4.1, the low level disables the thinking mode\footnote{\url{https://api-docs.deepseek.com/guides/thinking_mode}, accessed 30 November 2026.}.
+Because these settings are not equivalent across providers, we compare the two levels within each model rather than across models, and we use the terms \emph{low} and \emph{high} reasoning throughout.
+\mention{DeepSeek-V4.1 is optional; remove its rows and sentences if it is not run. Check RUN\_LOG.md that Gemini used thinking\_level=low.}
+
+\input{tables/table_models}
+
+\subsection{Parsing and Evaluation}\label{sec:eval}
+% Xie et al. (2024), Sec. 3.4 footnote 1: "In our experiments, we use GPT-4-Turbo for this extraction process."
+% Repo: postprocess/parsing.py -> element_extraction.py -> combination.py -> evaluation/eval.py.
+The models write their plans in natural language.
+As in the original pipeline, an LLM parser converts each plan into the structured format required by the evaluator, and the official evaluation script then checks the structured plan.
+The original study used GPT-4-Turbo as the parser~\cite{pmlr-v235-xie24j}; we use \needresult{} for all configurations, so that differences between configurations are not caused by the parser.
+We report the number of plans that could not be parsed for each configuration (\needresult{} in total).
+
+\subsection{Metrics}\label{sec:metrics}
+% Xie et al. (2024), Sec. 3.4; evaluation/eval.py (validation: 1440 commonsense checks = 180 x 8, 420 hard-constraint checks).
+We report the six metrics of the original benchmark~\cite{pmlr-v235-xie24j}.
+% evaluation/eval.py: delivered = parsed plan is a non-empty list of day entries, each with 'current_city'.
+The \emph{delivery rate} is the share of queries for which the parsed output is a non-empty plan in the expected format.
+The \emph{commonsense} and \emph{hard constraint pass rates} are each reported in two forms: the micro pass rate is the share of passed constraints among all constraints checked, and the macro pass rate is the share of plans that pass all constraints of that type.
+The commonsense checks cover eight dimensions; the hard constraints are the user needs stated in the query.
+The \emph{final pass rate} (FPR) is the share of plans that satisfy all commonsense and hard constraints, and is our main metric.
+To answer RQ2, we also record the input, output and reasoning tokens returned by each API and compute the cost per query from the providers' list prices on \needresult{}.
+
+\subsection{Results}\label{sec:results}
+\input{tables/table1}
+
+\paragraph{RQ1: Progress since 2024.}
+Table~\ref{tab:main} compares all configurations with GPT-4-Turbo under the same sole-planning protocol.
+The best configuration, \needresult{}, reaches a final pass rate of \needresult\%, compared with 4.4\% for GPT-4-Turbo~\cite{pmlr-v235-xie24j}.
+\needresult{} of the \needresult{} configurations exceed the 2024 baseline.
+Figure~\ref{fig:level} breaks the final pass rate down by difficulty level: \needresult{}.
+
+% Figure 1 is generated from results/fig1_fpr_by_level.* (Paper_output/results/).
+\begin{figure}[t]
+\centering
+% ALT: \TBD{alt text for Figure 1}
+\fbox{\parbox{0.9\linewidth}{\centering\vspace{2em}\needresult{}: final pass rate by difficulty level (easy, medium, hard) for each configuration, from results/fig1\_fpr\_by\_level\vspace{2em}}}
+\caption{Final pass rate (\%) on the TravelPlanner validation set by difficulty level (60 queries per level). \needresult{}}
+\label{fig:level}
+\end{figure}
+
+\paragraph{RQ2: Effect of the reasoning level.}
+Moving from the low to the high reasoning level changes the final pass rate by \needresult{} points for Gemini 3.8 Flash, \needresult{} points for GPT-6 Sol and \needresult{} points for DeepSeek-V4.1.
+Table~\ref{tab:cost} shows the corresponding cost: the high level uses \needresult{} times as many tokens per query and costs \needresult{} per query on average.
+
+\input{tables/table2}
+
+\subsection{Error Analysis}\label{sec:analysis}
+% Scheduled for 3--4/12 (Google Doc). Data: results/per_query_*.jsonl, results/error_examples.md.
+\TBD{RQ3: most frequently violated constraints per configuration (commonsense vs. hard, budget in particular); 2--3 failed plans; low vs. high reasoning}

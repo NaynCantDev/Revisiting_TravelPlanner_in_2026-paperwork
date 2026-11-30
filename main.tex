@@ -1,0 +1,51 @@
+% Template: Springer LNCS/LNICST class llncs (Overleaf "Springer Nature Lecture Notes in Computer Science").
+% llncs.cls is provided by the Overleaf template / EAI Springer_Latex_Template.zip; it is not bundled here.
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={}}% anonymous submission: keep PDF metadata empty
+
+% Placeholder for anything not yet backed by a result file or a citation.
+\newcommand{\TBD}[1]{\textcolor{red}{[TBD: #1]}}
+% Missing number that must come from results/ (Paper_output/results/).
+\newcommand{\needresult}{\textcolor{red}{[need result]}}
+% Sentence written but not yet backed by verified evidence; must be resolved before submission.
+\newcommand{\mention}[1]{\textcolor{blue}{[\textbf{Mention:} #1]}}
+% Sentence written but its claim still needs agreement/verification (decided 30/11).
+\newcommand{\CHECK}[1]{\textcolor{orange}{[CHECK: #1]}}
+
+\begin{document}
+
+\title{Revisiting TravelPlanner in 2026:\\ How Far Have New LLMs Come in Travel Planning?}
+\titlerunning{Revisiting TravelPlanner in 2026}
+
+% Double-blind review: no names, affiliations, e-mails or ORCIDs until camera-ready.
+\author{Anonymous Authors}
+\authorrunning{Anonymous Authors}
+\institute{Anonymous Institution}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/experiments}
+\input{sections/conclusion}
+
+% LLNCS template: \ackname = acknowledgments; \discintname = competing interests (now mandatory).
+% LLM-use declaration is mandatory (RAIDS 2027 CFP: Acknowledgements or Introduction; Springer Nature AI policy).
+% Anonymous submission: no names of people, funders or institutions here.
+\begin{credits}
+\subsubsection{\ackname}
+\TBD{LLM-use declaration: name the LLM that assisted with drafting and state that the authors verified all content and numbers.}
+\subsubsection{\discintname}
+\TBD{competing-interests statement, e.g. ``The authors have no competing interests to declare that are relevant to the content of this article.''}
+\end{credits}
+
+\bibliographystyle{splncs04}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,20 @@
+% Model identifiers, run dates and settings come from RUN_LOG.md (Paper_output/results/ or E's hand-over).
+% Low/high settings: Google Doc scope + provider docs (accessed 2026-11-30).
+% DeepSeek rows are optional (decided 30/11). Pro: DeepSeek API model enum lists deepseek-v4-pro (no V4.1-Pro).
+% ALT: \TBD{alt text for the model table}
+\begin{table}[t]
+\centering
+\caption{Models and reasoning settings. Identifiers are those returned by the APIs and recorded at run time. Run dates: \needresult; temperature: \needresult; maximum output tokens: \needresult; parser: \needresult.}
+\label{tab:models}
+\small
+\begin{tabular}{llll}
+\toprule
+Model & API identifier & Low & High \\
+\midrule
+Gemini 3.8 Flash & \needresult & \texttt{thinking\_level} low & \texttt{thinking\_level} high \\
+GPT-6 Sol & \needresult & \texttt{reasoning.effort} none & \texttt{reasoning.effort} high \\
+DeepSeek-V4.1-Flash & \needresult & thinking disabled & \texttt{reasoning\_effort} high \\
+DeepSeek-V4-Pro & \needresult & thinking disabled & \texttt{reasoning\_effort} high \\
+\bottomrule
+\end{tabular}
+\end{table}
