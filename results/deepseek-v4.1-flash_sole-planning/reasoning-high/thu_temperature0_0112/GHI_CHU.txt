@@ -1,0 +1,8 @@
+Lượt chạy thử mức high, sáng 1/12/2026 05:58 (anh chạy: chay_deepseek_sole.ps1 -SuyNghi high -Buoc thu), câu 1, 81, 161.
+Cấu hình lúc đó: temperature 0 của code gốc được proxy chuyển nguyên lên OpenRouter -> Fireworks; max_tokens 4096 + 32768.
+Kết quả: câu 81 và 161 có plan; câu 1 LẶP VÒNG trong phần suy nghĩ (1.670 dòng, chỉ 84 dòng khác nhau, một dòng lặp 98 lần)
+tới khi hết 36.864 token, nên plan rỗng. Tiền: 0,0745 USD.
+Giữ lại làm bằng chứng (phần "tại sao chưa tốt"); KHÔNG dùng cho điểm.
+Từ 1/12 proxy không chuyển temperature lên khi suy nghĩ bật (proxy_openrouter_sole.py [SỬA sole] 5), giống API DeepSeek.
+Chuyển từ reasoning-high\ vào đây ngày 1/12 (chỉ chuyển, không xoá): thu\, proxy_thu_validation.jsonl,
+nguyen_van_thu_validation.jsonl, proxy_thu_validation_stdout.txt, proxy_thu_validation_stderr.txt.

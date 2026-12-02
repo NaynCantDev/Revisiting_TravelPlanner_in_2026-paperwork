@@ -1,0 +1,4 @@
+proxy: tiền đã tiêu trước khi bật: theo log 0.0000 USD, theo OpenRouter 0.601114365 USD
+proxy: 127.0.0.1:18132 -> https://openrouter.ai/api/v1 | model -> deepseek/deepseek-v4.1-flash-1017 | suy nghĩ (reasoning effort) high | nhà cung cấp fireworks | đã tiêu trước đó 0.6011 USD / hạn mức 4.5 USD | log D:\TravelPlanner_retry\ket_qua_deepseek_sole\reasoning-high\proxy_thu_validation.jsonl
+proxy: dừng khi 5 trả lời rỗng liên tiếp | ghi nguyên văn: D:\TravelPlanner_retry\ket_qua_deepseek_sole\reasoning-high\nguyen_van_thu_validation.jsonl
+proxy: temperature: KHÔNG chuyển lên khi suy nghĩ bật (giống API DeepSeek; nhà cung cấp dùng mặc định)

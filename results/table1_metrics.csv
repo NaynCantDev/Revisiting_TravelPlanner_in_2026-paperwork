@@ -1,0 +1,8 @@
+﻿config,status,delivery_rate_pct,commonsense_micro_pct,commonsense_macro_pct,hard_micro_pct,hard_macro_pct,final_pass_rate_pct,final_pass_count,n_queries,source
+"gpt-4-turbo_2024 (paper, direct)",baseline,100.0,80.4,17.2,47.1,22.2,4.4,,180,"Xie et al. 2024, numbers in CLAUDE.md section 7"
+gemini-3.8-flash_low,chưa chạy,,,,,,,,,
+gemini-3.8-flash_high,chưa chạy,,,,,,,,,
+gpt-6-sol_low,chưa chạy,,,,,,,,,
+gpt-6-sol_high,chưa chạy,,,,,,,,,
+deepseek-v4-flash_low,đã chạy,100.0,83.75,22.22,59.52,43.89,8.33,15,180,eval.py gốc (commit 98f73a4) trên submission của deepseek-v4.1-flash-reasoning-none; parser gpt-4o-2024-11-20
+deepseek-v4-flash_high,đã chạy,100.0,84.86,18.89,78.1,77.22,17.22,31,180,eval.py gốc (commit 98f73a4) trên submission của deepseek-v4.1-flash-reasoning-high; parser gpt-4o-2024-11-20

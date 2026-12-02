@@ -1,13 +1,34 @@
 # Run outputs from the experiment side (RTi2026)
 
 Everything here comes from runs of the ORIGINAL TravelPlanner code (OSU-NLP-Group/TravelPlanner,
-commit 98f73a461676cec96ee24eaf28476e6a0e5bf91e, unmodified: `git diff` empty), two-stage mode
-(ReAct agent + Planner). The run scripts are on the private repo lmd962006/report_changes:
+commit 98f73a461676cec96ee24eaf28476e6a0e5bf91e, unmodified: `git diff` empty). Two modes:
+two-stage (ReAct agent + Planner, folders `*_two-stage`) and sole-planning with the direct strategy
+(folder `*_sole-planning`). The run scripts are on the private repo lmd962006/report_changes:
 branch `origin` = original code; branches `gemini-3.8-flash` and `deepseek-v4.1-flash` = original
 code + folder `rti2026_scripts/` only.
 
 `.gitattributes` in this folder sets `* -text`: every file is stored byte for byte (Windows CRLF
 kept), so the SHA-256 hashes listed in the evidence packs stay valid after a clone.
+
+## Hand-over files for the paper
+
+The tables, the figure and the per-query files are made from `deepseek-v4.1-flash_sole-planning/` by
+tao_results_deepseek.py (no model call). RUN_LOG.md is written by hand.
+
+| File | Content |
+|---|---|
+| table1_metrics.csv | the 6 metrics of each configuration, plus the GPT-4-Turbo 2024 row |
+| table2_cost.csv | tokens, cost and time per query |
+| fig1_fpr_by_level.png | Final Pass Rate by difficulty (60 queries per level), DeepSeek only |
+| per_query_deepseek-v4-flash_low.jsonl, per_query_deepseek-v4-flash_high.jsonl | one line per query: each constraint passed or failed, the reason, and final_pass |
+| RUN_LOG.md | run date, model ID, parameters, errors, scores, differences from the plan (in Vietnamese) |
+
+- These files cover sole-planning only. In this mode only DeepSeek has been run; the Gemini and GPT rows
+  say "chưa chạy" (not run yet).
+- per_query_*.jsonl were scored with the original commonsense_constraint.py and hard_constraint.py and
+  match eval.py exactly, for every constraint.
+- The files use the configuration names of the plan; the folders use the names sent by the code:
+  deepseek-v4-flash_low = reasoning-none, deepseek-v4-flash_high = reasoning-high.
 
 ## gemini-3.8-flash_two-stage/ (copy of D:\TravelPlanner_retry\ket_qua)
 
@@ -57,3 +78,36 @@ produced a plan. Total OpenRouter cost of all DeepSeek runs: 0.168 USD.
 - In thu/ and bang_chung_2_cau/*/two-stage/validation/, plan files whose result starts with
   "BO_QUA" are placeholders that made the runner skip the other queries. They are not results.
 - bang_chung_thu_1235/: screenshots of the trial window.
+
+## deepseek-v4.1-flash_sole-planning/ (copy of D:\TravelPlanner_retry\ket_qua_deepseek_sole)
+
+deepseek/deepseek-v4.1-flash-1017 via OpenRouter (provider pinned to Fireworks, no fallback),
+1/12/2026 (VN time). Validation set, 180 queries, sole-planning, direct strategy, original Planner and
+prompt. Parser for all 360 plans: gpt-4o through GitHub Models (the API returned gpt-4o-2024-11-20).
+
+Scores from the original eval.py (%):
+
+| Folder | Delivery | Commonsense micro | Commonsense macro | Hard micro | Hard macro | Final |
+|---|---:|---:|---:|---:|---:|---:|
+| reasoning-none | 100.0 | 83.75 | 22.22 | 59.52 | 43.89 | 8.33 (15/180) |
+| reasoning-high | 100.0 | 84.86 | 18.89 | 78.10 | 77.22 | 17.22 (31/180) |
+
+- reasoning-none: thinking off, temperature 0, max_tokens 4096.
+- reasoning-high: thinking effort high, temperature NOT sent, max_tokens 36,864 (4096 + 32,768 for
+  thinking). No answer hit the token limit in either run.
+- Other differences from the plan (parser, runner, Python version, provider) are listed in RUN_LOG.md.
+
+Inside each reasoning-* folder:
+- sole-planning/validation/generated_plan_N.json: the plan of each query; tien_do_*.log: progress logs.
+- tmp/ (parser output) and submission/ (the file that was scored).
+- diem_validation.txt: full output of the original eval.py (UTF-16 text).
+- nguyen_van_sinh_validation.jsonl: every reply of the model verbatim (OpenRouter generation ids included),
+  with the request parameters and the last 300 characters of each prompt.
+- proxy_sinh_validation.jsonl, proxy_parse_validation.jsonl: one line per call (time, HTTP code, usage).
+- thu/, nguyen_van_thu_*, proxy_thu_*: 3-query trial before the full run.
+
+Only in reasoning-high:
+- thu_temperature0_0112/: earlier trial with temperature 0 (queries 1, 81, 161). Query 1 looped inside
+  its thinking until the token limit. Not used for any score.
+- loi_fireworks_502_0112/: the two empty plans (queries 132 and 136) from a Fireworks 502 error. Both
+  queries were run again and the new plans are the ones scored.

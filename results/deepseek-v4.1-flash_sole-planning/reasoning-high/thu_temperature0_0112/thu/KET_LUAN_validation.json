@@ -1,0 +1,1 @@
+{"ket_luan": "CAN_XEM", "ly_do": ["1 câu trả lời rỗng", "1 lời gọi bị nhà cung cấp dừng vì hết max_tokens (finish_reason length): phần suy nghĩ hoặc câu trả lời quá dài, cần tăng -NganSachSuyNghi", "1 câu có plan rỗng"], "model_name": "deepseek-v4.1-flash-reasoning-high", "suy_nghi": "high"}

@@ -1,0 +1,7 @@
+﻿config,status,n_queries,avg_input_tokens_per_query,avg_output_tokens_per_query_incl_reasoning,avg_reasoning_tokens_per_query,avg_visible_output_tokens_per_query,avg_cost_usd_per_query,total_cost_usd_billed,total_cost_usd_at_deepseek_official_price,avg_seconds_per_query,run_date,model_id_sent,note
+gemini-3.8-flash_low,chưa chạy,,,,,,,,,,,,
+gemini-3.8-flash_high,chưa chạy,,,,,,,,,,,,
+gpt-6-sol_low,chưa chạy,,,,,,,,,,,,
+gpt-6-sol_high,chưa chạy,,,,,,,,,,,,
+deepseek-v4-flash_low,đã chạy,180,6095.1,557.5,0.0,557.5,0.001953,0.3516,0.1758,4.3,2026-12-01 (VN time),"deepseek/deepseek-v4.1-flash-1017 (OpenRouter, Fireworks)","billed = OpenRouter usage.cost (Fireworks 0.30/1.20 USD per 1M tokens in/out, 0.006 cached). official = DeepSeek price list (0.15/0.60, doubled at peak hours) applied to each call time. Cost covers plan generation only, parser not included (GitHub Models, free)."
+deepseek-v4-flash_high,đã chạy,180,6121.1,8433.6,7877.7,555.9,0.011457,2.0622,2.0622,41.6,2026-12-01 (VN time),"deepseek/deepseek-v4.1-flash-1017 (OpenRouter, Fireworks)","billed = OpenRouter usage.cost (Fireworks 0.30/1.20 USD per 1M tokens in/out, 0.006 cached). official = DeepSeek price list (0.15/0.60, doubled at peak hours) applied to each call time. Cost covers plan generation only, parser not included (GitHub Models, free). 2 calls failed with a provider error (not billed) and were rerun; values are for the 180 final calls."
