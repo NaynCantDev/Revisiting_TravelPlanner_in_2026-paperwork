@@ -11,9 +11,9 @@ Tên model trong code là `deepseek-v4.1-flash-reasoning-none`.
   - Gửi lên: `deepseek/deepseek-v4.1-flash-1017`, qua OpenRouter, ghim nhà cung cấp Fireworks, không cho chuyển nhà cung cấp khác.
   - API trả về: `deepseek/deepseek-v4.1-flash-1017`, nhà cung cấp Fireworks.
 - **Tham số:** `reasoning: {"effort": "none"}`, temperature=0, max_tokens=4096. Mỗi câu 1 lời gọi, chạy 10 luồng.
-- **Parser:** gpt-4o qua GitHub Models và 9router (API trả về `gpt-4o-2024-11-20` ở cả 180 câu), temperature 0.
+- **Parser:** gpt-4o của GitHub Copilot, gọi qua 9router với tên `gh/gpt-4o` (API trả về `gpt-4o-2024-11-20` ở cả 180 câu), temperature 0. Chỉ có một đường này. (Sửa 2/12: trước đây ghi nhầm là "GitHub Models"; 9router không có đường GitHub Models.)
   - Đã parse xong 180/180 câu, chia hai đợt: 120 câu lúc 09:40–09:42 và 60 câu lúc 18:28–18:29.
-  - Giữa hai đợt, GitHub chặn vì hết lượt (lỗi 429) từ 09:42 đến 09:47, rồi script tự dừng. Các câu bị chặn được parse lại ở đợt sau.
+  - Giữa hai đợt, GitHub chặn vì hết lượt (lỗi 429), bắt đầu lúc 09:42. 09:47 là lúc script tự dừng (5 phút không có lời gọi nào thành công), không phải lúc hết bị chặn; bị chặn bao lâu thì không biết. Các câu bị chặn được parse lại ở đợt sau.
 - **Commit hash của repo TravelPlanner:** 98f73a461676cec96ee24eaf28476e6a0e5bf91e
 - **Số query lỗi API:** 0
 - **Số query parse lỗi:** 0.
@@ -46,7 +46,7 @@ Tên model trong code là `deepseek-v4.1-flash-reasoning-high`.
   - Mỗi câu 1 lời gọi, chạy 10 luồng.
 - **Parser:** giống cấu hình low (API trả về `gpt-4o-2024-11-20` ở cả 180 câu).
   - Đã parse xong 180/180 câu, chia hai đợt: 177 câu ngày 1/12 (từ 18:39) và 3 câu ngày 2/12 (11:26).
-  - Giữa hai đợt, GitHub chặn vì hết lượt (lỗi 429) từ 18:42 đến 18:47 ngày 1/12.
+  - Giữa hai đợt, GitHub chặn vì hết lượt (lỗi 429), bắt đầu lúc 18:42 ngày 1/12. 18:47 là lúc script tự dừng (5 phút không có lời gọi nào thành công), không phải lúc hết bị chặn; bị chặn bao lâu thì không biết.
 - **Commit hash của repo TravelPlanner:** 98f73a461676cec96ee24eaf28476e6a0e5bf91e
 - **Số query lỗi API:** 2, là câu 132 và câu 136.
   - Hai lời gọi gửi lúc 09:10, lỗi về lúc 09:11:53 (câu 136) và 09:12:08 (câu 132): Fireworks trả 502 Internal server error khi đang sinh dở, OpenRouter báo finish_reason "error".
@@ -78,7 +78,7 @@ Tên model trong code là `deepseek-v4.1-flash-reasoning-high`.
 | 5, runner | viết `run_sole.py`, không dùng `sole_planning.py` | Dùng module gốc `sole_planning.py` (cùng prompt, cùng Planner), thêm vòng lặp song song và proxy ngoài repo |
 | 5, giới hạn token | `MAX_OUT = 32000` | low 4096; high 36.864 (4096 + 32.768 suy nghĩ). Không câu nào bị cắt |
 | 2, môi trường | conda Python 3.9 cho parse và chấm | Python 3.11.9 (venv) cho cả sinh, parse và chấm |
-| 6, parser | `gpt-4-1106-preview`, hoặc một model OpenAI rẻ | `gpt-4o` qua GitHub Models. `gpt-4-1106-preview` đã ngừng từ 23/10/2026 (trang deprecations của OpenAI) |
+| 6, parser | `gpt-4-1106-preview`, hoặc một model OpenAI rẻ | `gpt-4o` của GitHub Copilot, qua 9router. `gpt-4-1106-preview` đã ngừng từ 23/10/2026 (trang deprecations của OpenAI) |
 | 8, ghi log | ghi RUN_LOG trước khi chạy | RUN_LOG được viết sau khi chạy |
 
 ## gemini-3.8-flash_low / gemini-3.8-flash_high

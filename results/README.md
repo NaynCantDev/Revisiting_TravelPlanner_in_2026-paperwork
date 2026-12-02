@@ -83,7 +83,7 @@ produced a plan. Total OpenRouter cost of all DeepSeek runs: 0.168 USD.
 
 deepseek/deepseek-v4.1-flash-1017 via OpenRouter (provider pinned to Fireworks, no fallback),
 1/12/2026 (VN time). Validation set, 180 queries, sole-planning, direct strategy, original Planner and
-prompt. Parser for all 360 plans: gpt-4o through GitHub Models (the API returned gpt-4o-2024-11-20).
+prompt. Parser for all 360 plans: gpt-4o through GitHub Copilot, called via 9router (the API returned gpt-4o-2024-11-20).
 
 Scores from the original eval.py (%):
 
