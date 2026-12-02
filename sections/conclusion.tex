@@ -1,2 +1,23 @@
 \section{Conclusion}\label{sec:conclusion}
-\TBD{answers to RQ1--RQ3; limitations; future work}
+% Structure: Google Doc, "Dan y paper > Conclusion" (answers to RQ1-RQ3; limitations; future work).
+% Numbers: results/table1_metrics.csv, table2_cost.csv (branch result, fa5718f). Draft of 2 December: only DeepSeek-V4.1-Flash has been run.
+We re-evaluated recent LLMs on TravelPlanner under the original sole-planning protocol, with the Direct strategy and the official evaluator.
+On RQ1, DeepSeek-V4.1-Flash reaches a final pass rate of 17.2\% at the high reasoning level, against 4.4\% for GPT-4-Turbo in 2024, but still fails on more than four out of five validation queries.
+\needresult{}: Gemini 3.8 Flash and GPT-6 Sol.
+On RQ2, the high level roughly doubles the final pass rate of DeepSeek-V4.1-Flash (from 8.3\% to 17.2\%) at about 5.9 times the cost per query, with the gain concentrated on hard constraints.
+\needresult{}: Gemini 3.8 Flash and GPT-6 Sol.
+On RQ3, \TBD{main failure types from the error analysis (Section~\ref{sec:analysis}), scheduled for 3--4 December}.
+
+\paragraph{Limitations.}
+% Normal approximation: 1.96*sqrt(p(1-p)/180) = 7.3 points at p=0.5, 5.5 at p=0.172 (computed 2 December).
+Our study has several limitations.
+First, we evaluate only the sole-planning mode, which gives the model all reference information and therefore does not test information gathering with tools.
+Second, we use only the 180 validation queries; with this sample size, the 95\% confidence interval of a final pass rate around 17\% spans about $\pm$5.5 points, so small differences between configurations should be read with care.
+Third, each configuration is run once, and at the high level the temperature is left at the provider default, so repeated runs may give different results.
+Fourth, the parser differs from the one used in 2024 because the original model is no longer available (Section~\ref{sec:eval}), which may affect the comparison with the 2024 baseline.
+Fifth, DeepSeek-V4.1-Flash was served by a third-party provider through an API gateway, and its low and high levels also differ in temperature and token budget (Section~\ref{sec:setup}).
+\mention{Re-check this list once the Gemini and GPT runs are done; add any deviation reported in RUN\_LOG.md.}
+
+\paragraph{Future work.}
+% Google Doc: "Huong tiep theo: chay two-stage, nop ket qua test set len leaderboard, them model."
+Future work includes evaluating the same models in the two-stage mode, where they must collect information with tools, submitting results on the test set to the official leaderboard, and extending the comparison to more models.
