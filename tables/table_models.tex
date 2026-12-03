@@ -1,20 +1,20 @@
-% Model identifiers, run dates and settings come from RUN_LOG.md (Paper_output/results/ or E's hand-over).
-% Low/high settings: Google Doc scope + provider docs (accessed 2026-11-30).
-% DeepSeek rows are optional (decided 30/11). Pro: DeepSeek API model enum lists deepseek-v4-pro (no V4.1-Pro).
-% ALT: \TBD{alt text for the model table}
+% Model identifiers, run dates and settings come from RUN_LOG.md (results/, branch result, fa5718f).
+% Low/high settings: Google Doc scope + provider docs (accessed 2026-11-30); DeepSeek: RUN_LOG.md (OpenRouter reasoning effort).
+% DeepSeek-V4-Pro row is optional (decided 30/11) and has not been run (RUN_LOG.md, 2 December).
+% ALT: Table listing each evaluated model, the identifier returned by its API, and the parameter values used for the low and high reasoning levels.
 \begin{table}[t]
 \centering
-\caption{Models and reasoning settings. Identifiers are those returned by the APIs and recorded at run time. Run dates: \needresult; temperature: \needresult; maximum output tokens: \needresult; parser: \needresult.}
+\caption{Models and reasoning settings. Identifiers are those returned by the APIs at run time. DeepSeek-V4.1-Flash was run on 1~December~2026 through OpenRouter (provider: Fireworks); run dates of the other models: \needresult. Temperature and output limits are given in Section~\ref{sec:setup}.}
 \label{tab:models}
 \small
-\begin{tabular}{llll}
+\begin{tabular}{lllcc}
 \toprule
-Model & API identifier & Low & High \\
+Model & API identifier & Parameter & Low & High \\
 \midrule
-Gemini 3.8 Flash & \needresult & \texttt{thinking\_level} low & \texttt{thinking\_level} high \\
-GPT-6 Sol & \needresult & \texttt{reasoning.effort} none & \texttt{reasoning.effort} high \\
-DeepSeek-V4.1-Flash & \needresult & thinking disabled & \texttt{reasoning\_effort} high \\
-DeepSeek-V4-Pro & \needresult & thinking disabled & \texttt{reasoning\_effort} high \\
+Gemini 3.8 Flash & \needresult & \texttt{thinking\_level} & low & high \\
+GPT-6 Sol & \needresult & \texttt{reasoning.effort} & none & high \\
+DeepSeek-V4.1-Flash & \texttt{deepseek-v4.1-flash-1017} & reasoning effort & none & high \\
+DeepSeek-V4-Pro & \needresult & \multicolumn{3}{c}{optional, not run} \\
 \bottomrule
 \end{tabular}
 \end{table}
