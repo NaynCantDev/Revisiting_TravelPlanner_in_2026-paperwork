@@ -1,0 +1,27 @@
+﻿config,constraint_type,constraint,n_checked,n_failed,fail_rate_pct
+deepseek-v4-flash_low,commonsense,Within Sandbox,180,31,17.22
+deepseek-v4-flash_low,commonsense,Complete Information,180,3,1.67
+deepseek-v4-flash_low,commonsense,Within Current City,180,0,0.0
+deepseek-v4-flash_low,commonsense,Reasonable City Route,180,1,0.56
+deepseek-v4-flash_low,commonsense,Diverse Restaurants,180,40,22.22
+deepseek-v4-flash_low,commonsense,Diverse Attractions,180,0,0.0
+deepseek-v4-flash_low,commonsense,Non-conf. Transportation,180,52,28.89
+deepseek-v4-flash_low,commonsense,Minimum Nights Stay,180,107,59.44
+deepseek-v4-flash_low,hard,Budget,147,47,31.97
+deepseek-v4-flash_low,hard,Room Rule,58,32,55.17
+deepseek-v4-flash_low,hard,Cuisine,41,9,21.95
+deepseek-v4-flash_low,hard,Room Type,56,5,8.93
+deepseek-v4-flash_low,hard,Transportation,44,3,6.82
+deepseek-v4-flash_high,commonsense,Within Sandbox,180,35,19.44
+deepseek-v4-flash_high,commonsense,Complete Information,180,0,0.0
+deepseek-v4-flash_high,commonsense,Within Current City,180,4,2.22
+deepseek-v4-flash_high,commonsense,Reasonable City Route,180,9,5.0
+deepseek-v4-flash_high,commonsense,Diverse Restaurants,180,119,66.11
+deepseek-v4-flash_high,commonsense,Diverse Attractions,180,2,1.11
+deepseek-v4-flash_high,commonsense,Non-conf. Transportation,180,46,25.56
+deepseek-v4-flash_high,commonsense,Minimum Nights Stay,180,3,1.67
+deepseek-v4-flash_high,hard,Budget,145,4,2.76
+deepseek-v4-flash_high,hard,Room Rule,60,2,3.33
+deepseek-v4-flash_high,hard,Cuisine,41,0,0.0
+deepseek-v4-flash_high,hard,Room Type,46,0,0.0
+deepseek-v4-flash_high,hard,Transportation,42,0,0.0

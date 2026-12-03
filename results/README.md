@@ -12,21 +12,27 @@ kept), so the SHA-256 hashes listed in the evidence packs stay valid after a clo
 
 ## Hand-over files for the paper
 
-The tables, the figure and the per-query files are made from `deepseek-v4.1-flash_sole-planning/` by
-tao_results_deepseek.py (no model call). RUN_LOG.md is written by hand.
+Every file below is made by a script from the run logs, with no model call, except the DeepSeek sections of
+RUN_LOG.md (written by hand). The scripts are on the private repo (folder `rti2026_scripts/` of branch
+`deepseek-v4.1-flash`).
 
-| File | Content |
-|---|---|
-| table1_metrics.csv | the 6 metrics of each configuration, plus the GPT-4-Turbo 2024 row |
-| table2_cost.csv | tokens, cost and time per query |
-| fig1_fpr_by_level.png | Final Pass Rate by difficulty (60 queries per level), DeepSeek only |
-| per_query_deepseek-v4-flash_low.jsonl, per_query_deepseek-v4-flash_high.jsonl | one line per query: each constraint passed or failed, the reason, and final_pass |
-| RUN_LOG.md | run date, model ID, parameters, errors, scores, differences from the plan (in Vietnamese) |
+| File | Content | Made by |
+|---|---|---|
+| table1_metrics.csv | the 6 metrics of each configuration, plus the GPT-4-Turbo 2024 row | tao_results_6_cau_hinh.py |
+| table2_cost.csv | tokens, cost and time per query | tao_results_6_cau_hinh.py |
+| fig1_fpr_by_level.png, fig1_fpr_by_level.pdf | Final Pass Rate by difficulty (60 queries per level). Legend: low / high; no title. The PDF is vector, with real text | ve_fig1.py |
+| per_query_deepseek-v4-flash_low.jsonl, per_query_deepseek-v4-flash_high.jsonl | one line per query: each constraint passed or failed, the reason, and final_pass | tao_results_6_cau_hinh.py (2/12 files: tao_results_deepseek.py) |
+| error_counts.csv | how many plans fail each of the 13 constraints, for each configuration | tao_phan_tich_loi.py |
+| paired_low_high.csv, paired_low_high_idx.json | for the same query: passed by both levels, by one level only, or by neither; the JSON lists the query numbers | tao_phan_tich_loi.py |
+| error_examples.md | 3 failed plans, chosen by a fixed rule (smallest query number that fits) (in Vietnamese) | tao_phan_tich_loi.py |
+| parser_prompt_check.csv | one line per parse call: prompt tokens in the log minus tokens counted by us (o200k_base) | kiem_prompt_parser.py |
+| openrouter_models_2026-12-03.json | OpenRouter's public data on google/gemini-3.8-flash and openai/gpt-6-sol: reasoning object, providers, prices, limits | lay_thong_tin_openrouter.py |
+| RUN_LOG.md | run date, model ID, parameters, errors, scores, differences from the plan (in Vietnamese) | Gemini, GPT and parser sections: tao_runlog_0312.py |
 
-- These files cover sole-planning only. In this mode only DeepSeek has been run; the Gemini and GPT rows
-  say "chưa chạy" (not run yet).
+- These files cover sole-planning only. In this mode only DeepSeek has been run in full. The Gemini and GPT rows
+  say "chưa chạy" (not run yet); Gemini has only a 3-query trial per level.
 - per_query_*.jsonl were scored with the original commonsense_constraint.py and hard_constraint.py and
-  match eval.py exactly, for every constraint.
+  match eval.py exactly, for every constraint. error_counts.csv also matches the table printed by eval.py.
 - The files use the configuration names of the plan; the folders use the names sent by the code:
   deepseek-v4-flash_low = reasoning-none, deepseek-v4-flash_high = reasoning-high.
 
@@ -78,6 +84,18 @@ produced a plan. Total OpenRouter cost of all DeepSeek runs: 0.168 USD.
 - In thu/ and bang_chung_2_cau/*/two-stage/validation/, plan files whose result starts with
   "BO_QUA" are placeholders that made the runner skip the other queries. They are not results.
 - bang_chung_thu_1235/: screenshots of the trial window.
+
+## gemini-3.8-flash_sole-planning/ (copy of D:\TravelPlanner_retry\ket_qua_gemini_sole)
+
+Trials only: 3 queries (1, 81, 161) per level, 3/12/2026. The 180-query runs have not started, and no plan here was
+parsed or scored.
+
+- google/gemini-3.8-flash via OpenRouter, provider pinned to Google AI Studio, no fallback. 1 call per query, original
+  sole-planning code and prompt. Reasoning effort low / high, temperature NOT sent, max_tokens 36,864 in these trials
+  (65,536 in the full runs).
+- Mean thinking tokens: low 0, high 22,251. Cost, times and conditions: RUN_LOG.md.
+- reasoning-low/thu/KET_LUAN_validation.json says CAN_XEM ("look at it"): the rule then asked for more than 0 thinking
+  tokens at low. That rule changed on 3/12; the file is kept as evidence.
 
 ## deepseek-v4.1-flash_sole-planning/ (copy of D:\TravelPlanner_retry\ket_qua_deepseek_sole)
 

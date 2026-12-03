@@ -68,6 +68,17 @@ Tên model trong code là `deepseek-v4.1-flash-reasoning-high`.
   - 0 câu trả lời bị cắt về 4096 token.
   - Lượt chạy thử với temperature 0 (1/12 05:58, tốn 0,0745 USD): câu 1 lặp vòng trong phần suy nghĩ tới hết 36.864 token và không có câu trả lời. Vì vậy E đổi sang không gửi temperature khi bật suy nghĩ. Lượt thử đó được lưu riêng và không dùng để tính điểm.
 
+## Kiểm prompt của parser (Bước 3b, 3/12)
+
+**Kết quả: hiệu luôn bằng 2.011 ở cả 360/360 lời gọi parse của DeepSeek. Không có chữ nào bị chèn vào prompt của parser.**
+
+- Cách kiểm: dựng lại đúng prompt parse của từng câu (câu hệ thống + prompt chuyển đổi lấy từ hàm gốc + plan), đếm token bằng tiktoken với bộ từ vựng `o200k_base`, rồi lấy `prompt_tokens` trong `proxy_parse_validation.jsonl` trừ đi.
+- 2.011 = 2.000 (số 9router cộng ảo vào mọi câu trả lời) + 11 (khung hội thoại 2 tin nhắn của OpenAI).
+- Số lời gọi đã kiểm: `deepseek-v4-flash_low` 180, `deepseek-v4-flash_high` 180. Từng dòng ở `parser_prompt_check.csv`.
+- Log cũ không ghi số câu, nên lời gọi được ghép với câu theo độ dài câu trả lời và giờ. 356 lời gọi chỉ có một cách ghép; 4 lời gọi (câu 23, 24, 124, 125 của low) là 2 cặp cùng độ dài, xong cùng lúc nên đổi chỗ được.
+- Phần không thấy được: chuyện gì xảy ra bên trong máy chủ GitHub sau khi nhận prompt.
+- Từ lần parse sau, proxy ghi sẵn số câu (`idx`) vào log (`proxy_parse_ghi_idx.py`).
+
 ## Chỗ khác với Doc (CLAUDE.md), áp dụng cho 2 cấu hình DeepSeek
 
 | Mục trong Doc | Doc yêu cầu | E đã làm |
@@ -81,10 +92,80 @@ Tên model trong code là `deepseek-v4.1-flash-reasoning-high`.
 | 6, parser | `gpt-4-1106-preview`, hoặc một model OpenAI rẻ | `gpt-4o` của GitHub Copilot, qua 9router. `gpt-4-1106-preview` đã ngừng từ 23/10/2026 (trang deprecations của OpenAI) |
 | 8, ghi log | ghi RUN_LOG trước khi chạy | RUN_LOG được viết sau khi chạy |
 
+## Chỗ khác với Doc (CLAUDE.md), áp dụng cho Gemini
+
+| Mục trong Doc | Doc yêu cầu | E đã làm (lượt thử) hoặc sẽ làm (180 câu) |
+|---|---|---|
+| 4, mức suy nghĩ | `thinking_level` minimal / high; không nhận minimal thì dùng low | `reasoning.effort` low / high qua OpenRouter. Google ghi 3.8 Flash không có minimal, gửi lên sẽ báo lỗi (https://aistudio.google.com/docs/models/gemini-3.8-flash) |
+| 4, cách gọi model | gọi thẳng API Google | Qua OpenRouter, ghim Google AI Studio, không cho chuyển |
+| 4, temperature | 0 nếu API nhận | Không gửi ở cả hai mức, vì Google bỏ qua tham số này |
+| 5, giới hạn token | `MAX_OUT = 32000` | Lượt thử 36.864; chạy đủ 65.536 (W 3/12). Phần trả lời vẫn cắt về 4096 |
+| Kế hoạch 2/12, Bước 1 điều kiện 2 | token suy nghĩ lớn hơn 0 ở cả hai mức | W đổi ngày 3/12: low được phép bằng 0, high phải cao rõ rệt so với low |
+
 ## gemini-3.8-flash_low / gemini-3.8-flash_high
 
-Chưa chạy.
+**Mới chạy thử 3 câu (1, 81, 161) ở mỗi mức, ngày 3/12/2026. Chưa chạy đủ 180 câu**, đang chờ Nayn quyết định ngân sách. Bảng 1, Bảng 2 và Hình 1 vẫn ghi hai cấu hình này là "chưa chạy".
+
+Tên model trong code là `gemini-3.8-flash-reasoning-low` và `gemini-3.8-flash-reasoning-high`. Log nằm ở `gemini-3.8-flash_sole-planning/` (file `*_thu_*` và thư mục `thu/`).
+
+- **Đường chạy:** sole-planning, strategy direct, không phải two-stage. `chay_sole_song_song.py` gọi module gốc `tools/planner/sole_planning.py` (Planner và prompt gốc), mỗi câu đúng 1 lời gọi, không dùng công cụ nào. Giống DeepSeek.
+- **Ngày chạy thử (giờ VN):** low 3/12/2026 01:02:34; high 3/12/2026 04:25:37.
+- **Model ID:**
+  - Gửi lên: `google/gemini-3.8-flash`, qua OpenRouter, ghim nhà cung cấp `google-ai-studio`, `allow_fallbacks: false`.
+  - API trả về ở cả 6 lời gọi: `google/gemini-3.8-flash`, nhà cung cấp Google AI Studio, hạng `default` (không phải flex hay priority). Tên đầy đủ trong khối suy nghĩ: `google/gemini-3.8-flash-20260902|google-ai-studio`.
+- **Object `reasoning`** (GET /api/v1/models, lấy 2026-12-03 16:02:48 giờ VN, file `openrouter_models_2026-12-03.json`):
+
+```json
+{"mandatory": true, "default_enabled": true, "supported_efforts": ["high", "medium", "low"], "default_effort": "medium"}
+```
+
+  - Tên chuẩn của OpenRouter: `google/gemini-3.8-flash-20260902`. Nhà cung cấp đã ghim: 0.75 / 3.75 USD mỗi triệu token vào / ra, ra tối đa 65.536 token.
+- **Tham số đã gửi ở lượt thử:** low `reasoning: {"effort": "low"}`, high `reasoning: {"effort": "high"}`; `max_tokens` 36.864 ở cả hai mức, phần trả lời cắt về 4096 token như code gốc.
+  - **Khi chạy đủ 180 câu: `max_tokens` 65.536 ở cả hai mức** (W 3/12), phần trả lời vẫn cắt về 4096. 65.536 = 4096 + 61.440. Câu nào chạm 65.536 thì giữ plan đó, ghi số câu vào đây, không chạy lại. Con số 65.536 chưa được thử bằng lời gọi thật.
+- **Temperature: không gửi ở cả hai mức.** Code gốc vẫn gửi 0, proxy bỏ (6/6 request không có temperature). Google ghi 3.8 Flash bỏ qua tham số này:
+  - "These parameters are ignored by the backend" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-flash, bản cập nhật 2026-12-01)
+  - Gemini API, là đường Google AI Studio đang dùng: temperature, top_p, top_k "deprecated and ignored" (https://aistudio.google.com/docs/whats-new-gemini-3.6)
+- **Từng lời gọi:**
+
+| Mức | Câu | Token vào | Token ra (gồm suy nghĩ) | Token suy nghĩ | Khối suy nghĩ (byte) | Tiền (USD) | Giây | finish_reason | Mã OpenRouter |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| low | 1 | 4.255 | 276 | 0 | 175 | 0,00422625 | 4,23 | stop | `gen-1796234554-qUbFj8qCVeZVcg0DM8Q4` |
+| low | 81 | 7.384 | 466 | 0 | 175 | 0,00728550 | 5,63 | stop | `gen-1796234554-lXkPLooR1UW4kqKKlnCd` |
+| low | 161 | 10.186 | 644 | 0 | 175 | 0,01005450 | 5,99 | stop | `gen-1796234554-r8pcncFMkrw5sRGKKCNL` |
+| **low** | trung bình | 7.275 | 462 | **0** | 175 | 0,00718875 | 5,28 | | |
+| high | 1 | 4.255 | 22.617 | 22.339 | 89.416 | 0,08800500 | 152,36 | stop | `gen-1796246737-NIwvAqzgEgMB453VDlQa` |
+| high | 81 | 7.384 | 25.417 | 24.946 | 91.622 | 0,10085175 | 160,68 | stop | `gen-1796246737-t13eCG7PugFoZOTrXYxb` |
+| high | 161 | 10.186 | 20.052 | 19.469 | 74.898 | 0,08283450 | 117,91 | stop | `gen-1796246737-q1IC5UpL0RKQGsocSyKr` |
+| **high** | trung bình | 7.275 | 22.695 | **22.251** | 85.312 | 0,09056375 | 143,65 | | |
+
+  - *Khối suy nghĩ* là phần suy nghĩ Google gửi kèm câu trả lời ở dạng mã hoá (`reasoning_details`, loại `reasoning.encrypted`). Số byte đếm sau khi giải base64, chỉ tính phần trước dấu chấm (phần sau dấu chấm là nhãn OpenRouter thêm vào).
+  - Ở low khối này chỉ 175 byte ở cả 3 câu; ở high là 74.898 đến 91.622 byte. Hai con số (token suy nghĩ và kích thước khối) cùng nói: low không suy nghĩ, high suy nghĩ rất dài.
+- **Điều kiện của Bước 1** (W 3/12: low được phép có 0 token suy nghĩ, chỉ cần high cao rõ rệt so với low):
+  - model và nhà cung cấp trả về đúng: đạt;
+  - token suy nghĩ trung bình: high 22.251, low 0: đạt;
+  - finish_reason stop ở 6/6 lời gọi, 0 câu trả lời rỗng, 0 câu bị cắt về 4096: đạt;
+  - prompt dưới 12.000 token theo cách đếm của code gốc (dài nhất 10.824, như DeepSeek): đạt.
+  - File `thu/KET_LUAN_validation.json` của low ghi `CAN_XEM` vì lúc đó điều kiện cũ đòi low lớn hơn 0. Giữ nguyên làm bằng chứng.
+- **Chi phí chạy thử:** low 0,02156625 USD, high 0,27169125 USD (`usage.cost` của OpenRouter).
+- **Ước tính 180 câu:** low khoảng 1,3 USD, high khoảng 13 đến 16 USD. W dự trù 1,2 và 6,5 USD.
+  - 16,3 USD = trung bình 3 câu thử nhân 180.
+  - 12,9 USD = như trên, nhưng tính rằng 3 câu thử nặng hơn trung bình. Với DeepSeek high, 3 câu này dùng trung bình 10.207 token suy nghĩ, cả 180 câu chỉ 7.878.
+  - Chỉ dựa trên 3 câu nên có thể lệch nhiều.
+- **Parser, commit:** giống DeepSeek (`gh/gpt-4o` của GitHub Copilot qua 9router; commit 98f73a461676cec96ee24eaf28476e6a0e5bf91e). Lượt thử không parse, không chấm.
 
 ## gpt-6-sol_low / gpt-6-sol_high
 
-Chưa chạy.
+**Chưa chạy**, kể cả chạy thử (W 3/12: chờ Nayn quyết định ngân sách).
+
+Mới kiểm trước (Bước 0.2 đến 0.4), chỉ bằng GET /models và /endpoints, lúc 2026-12-03 16:02:48 giờ VN (file `openrouter_models_2026-12-03.json`):
+
+- Object `reasoning`:
+
+```json
+{"mandatory": false, "default_enabled": true, "supported_efforts": ["max", "xhigh", "high", "medium", "low", "none"], "default_effort": "medium"}
+```
+
+- Có mức `none`: đạt. Không bắt buộc suy nghĩ (`mandatory: false`): đạt.
+- Tên gửi lên: `openai/gpt-6-sol` (tên chuẩn `openai/gpt-6-sol-20260922`). `openai/gpt-sol` không có trong danh sách: đạt.
+- Nhà cung cấp sẽ ghim: `openai` (OpenAI), 2 / 10 USD mỗi triệu token vào / ra, ra tối đa 128.000 token. Các nhà khác có trong danh sách: `openai/flex`, `amazon-bedrock/global`, `azure`, `openai/fast`.
+- Temperature: không nhà cung cấp nào nhận tham số này. OpenRouter tự bỏ tham số mà nhà cung cấp không nhận, không báo lỗi. Vậy nếu gửi 0 ở mức none thì cũng không có tác dụng; khi chạy phải ghi rõ điều này.

@@ -1,0 +1,4 @@
+[03/12 01:02:38] luồng 0: xong câu 1 sau 5s, plan 1026 ký tự | đã xong 1/3
+[03/12 01:02:39] luồng 1: xong câu 81 sau 6s, plan 1673 ký tự | đã xong 2/3
+[03/12 01:02:40] luồng 2: xong câu 161 sau 6s, plan 2513 ký tự | đã xong 3/3
+[03/12 01:02:40] HẾT: đã xong 3/3, lỗi 0 câu (chạy lại lệnh này để làm nốt), 0 phút
