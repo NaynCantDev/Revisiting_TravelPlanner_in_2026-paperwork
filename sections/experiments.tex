@@ -54,13 +54,14 @@ Because these settings are not equivalent across providers, we compare the two l
 % Xie et al. (2024), Sec. 3.4 footnote 1: "In our experiments, we use GPT-4-Turbo for this extraction process."
 % Repo: postprocess/parsing.py hard-codes model_name='gpt-4-1106-preview', temperature=0; -> element_extraction.py -> combination.py -> evaluation/eval.py.
 % OpenAI deprecations page: gpt-4-1106-preview shut down on October 23, 2026.
-% RUN_LOG.md: parser gpt-4o via GitHub Models, API returned gpt-4o-2024-11-20 for all 180+180 plans, temperature 0;
+% RUN_LOG.md (corrected in result@66b7727, 3/12): parser gpt-4o of GitHub Copilot via 9router (alias gh/gpt-4o), API returned gpt-4o-2024-11-20 for all 180+180 plans, temperature 0;
 %   0 plans parsed to None; 0 parse errors; format_check.py: no errors.
 % RUN_LOG.md, high: 2 calls (queries 132, 136) failed with a provider 502 error, were rerun, and the new plans are scored.
 The models write their plans in natural language.
 As in the original pipeline, an LLM parser converts each plan into the structured format required by the evaluator, and the official evaluation script then checks the structured plan.
 The original study used GPT-4-Turbo as the parser~\cite{pmlr-v235-xie24j}, but this model snapshot (\texttt{gpt-4-1106-preview}) was shut down on 23 October 2026\footnote{\url{https://developers.openai.com/api/docs/deprecations}, accessed 2 December 2026.}.
 We therefore use GPT-4o (\texttt{gpt-4o-2024-11-20}) with a temperature of 0 and the original conversion prompt.
+\mention{Parser is reached through the GitHub Copilot API via a third-party gateway (RUN\_LOG, corrected 3/12). Keep ``original conversion prompt'' only if E's check (plan file, step 3b) shows the gateway adds nothing to the prompt; decide whether to name the access route.}
 \mention{Confirm with E that the same parser is used for the Gemini and GPT runs.}
 All 360 DeepSeek-V4.1-Flash plans were parsed without error, and no manual correction was needed.
 Two calls at the high level failed with a provider error; both queries were run again and the new plans are the ones scored.
