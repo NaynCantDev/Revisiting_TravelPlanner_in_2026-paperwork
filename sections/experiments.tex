@@ -31,7 +31,7 @@ At the high level, reasoning tokens count towards the output limit\footnote{\url
 No response at either level reached its token limit.
 At the high level we do not set the temperature: DeepSeek states that its thinking mode does not support this parameter\footnote{\url{https://api-docs.deepseek.com/guides/thinking_mode}, accessed 2 December 2026.}, and in a three-query trial with a temperature of 0 the model kept reasoning on one query until it reached the token limit.
 The two levels of DeepSeek-V4.1-Flash therefore differ in temperature and token budget as well as in reasoning effort.
-\mention{Settings for Gemini 3.8 Flash and GPT-6 Sol (temperature, output limit) are pending E's RUN\_LOG; extend or generalise this paragraph once they are known.}
+\mention{Pending full runs (RUN\_LOG, Gemini trial 3/12; E's reply 3/12): Gemini 3.8 Flash ignores temperature (Google) and uses a 65{,}536-token limit at both levels, and produced 0 reasoning tokens at low on 3 trial queries; for GPT-6 Sol no provider accepts temperature, and at effort none a value of 0 is accepted without effect. Generalise this paragraph after the runs.}
 
 \subsection{Models and Reasoning Levels}\label{sec:models}
 % Google Doc, "Pham vi thuc nghiem da chot"; provider documentation retrieved 2026-11-30.
