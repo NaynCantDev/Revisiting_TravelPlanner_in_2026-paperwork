@@ -25,13 +25,19 @@ Each model and reasoning level is run once on all 180 queries.
 % Reasoning tokens count towards the output limit and are billed as output: OpenRouter reasoning-tokens guide;
 %   also OpenAI reasoning guide and Gemini thinking guide (accessed 1 December 2026).
 % DeepSeek create-chat-completion / thinking-mode guide: thinking mode does not support temperature.
+% RUN_LOG.md, gemini-3.8-flash_low (result@d43828b, 4/12): temperature not sent (original code sends 0, proxy drops it);
+%   max_tokens 65,536, answer cut at 4,096; 0 finish_reason length; longest answer 762 tokens.
+% Google, Gemini 3.8 Flash guide (docs.cloud.google.com, read 3/12): temperature/top_p/top_k "ignored by the backend"; max output 65,536.
 The original code sets the temperature to 0 and limits the output to 4,096 tokens.
-We keep both settings at the low reasoning level.
-At the high level, reasoning tokens count towards the output limit\footnote{\url{https://openrouter.ai/docs/guides/best-practices/reasoning-tokens}, accessed 2 December 2026.}, so for DeepSeek-V4.1-Flash we add 32,768 tokens for reasoning to the original limit (36,864 tokens in total) while still truncating the visible answer at 4,096 tokens.
-No response at either level reached its token limit.
-At the high level we do not set the temperature: DeepSeek states that its thinking mode does not support this parameter\footnote{\url{https://api-docs.deepseek.com/guides/thinking_mode}, accessed 2 December 2026.}, and in a three-query trial with a temperature of 0 the model kept reasoning on one query until it reached the token limit.
+Reasoning tokens count towards this limit\footnote{\url{https://openrouter.ai/docs/guides/best-practices/reasoning-tokens}, accessed 2 December 2026.}, so whenever a model may reason we raise the limit while still truncating the visible answer at 4,096 tokens.
+The limit is 36,864 tokens (4,096 plus 32,768 for reasoning) for DeepSeek-V4.1-Flash at the high level and 65,536 tokens, the maximum output length of Gemini 3.8 Flash\footnote{\url{https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-flash}, accessed 3 December 2026.}, at both levels of that model.
+DeepSeek-V4.1-Flash at the low level, where reasoning is disabled, keeps the original limit.
+No response reached its token limit, and no visible answer was truncated.
+A temperature of 0 is used only for DeepSeek-V4.1-Flash at the low level.
+Google states that Gemini 3.8 Flash ignores this parameter, so we do not send it.
+DeepSeek states that its thinking mode does not support it\footnote{\url{https://api-docs.deepseek.com/guides/thinking_mode}, accessed 2 December 2026.}, and in a three-query trial with a temperature of 0 the high level kept reasoning on one query until it reached the token limit.
 The two levels of DeepSeek-V4.1-Flash therefore differ in temperature and token budget as well as in reasoning effort.
-\mention{Pending full runs (RUN\_LOG, Gemini trial 3/12; E's reply 3/12): Gemini 3.8 Flash ignores temperature (Google) and uses a 65{,}536-token limit at both levels, and produced 0 reasoning tokens at low on 3 trial queries; for GPT-6 Sol no provider accepts temperature, and at effort none a value of 0 is accepted without effect. Generalise this paragraph after the runs.}
+\mention{GPT-6 Sol not run yet. E (3/12): no provider accepts temperature; at effort none a value of 0 is accepted without effect. Add its limit and temperature here after the run.}
 
 \subsection{Models and Reasoning Levels}\label{sec:models}
 % Google Doc, "Pham vi thuc nghiem da chot"; provider documentation retrieved 2026-11-30.
@@ -39,12 +45,17 @@ We evaluate three recent models, each at two reasoning levels (Table~\ref{tab:mo
 For each model, the low level is the lowest reasoning setting that the API accepts, and the high level is the setting named \emph{high}.
 For Gemini 3.8 Flash, the \emph{minimal} thinking level is not supported, so the low level is \emph{low}\footnote{\url{https://ai.google.dev/gemini-api/docs/generate-content/thinking}, accessed 30 November 2026.}.
 For GPT-6 Sol, the low level is the reasoning effort \emph{none}\footnote{\url{https://developers.openai.com/api/docs/models/gpt-6-sol}, accessed 30 November 2026.}.
-\mention{Gemini 3.8 Flash and GPT-6 Sol have not been run yet (RUN\_LOG.md, 2 December): check model IDs, access route and the reasoning setting actually applied once E reports them.}
+\mention{GPT-6 Sol has not been run yet (RUN\_LOG.md, 4 December): check its model ID, access route and the reasoning setting actually applied once E reports them.}
 % RUN_LOG.md: model sent and returned deepseek/deepseek-v4.1-flash-1017; OpenRouter; provider pinned to Fireworks, no fallback;
 %   low: reasoning {"effort": "none"}, high: reasoning {"effort": "high"}.
 % OpenRouter reasoning guide: effort "none" "Disables reasoning entirely". DeepSeek API: "none disables thinking mode".
-DeepSeek-V4.1-Flash is accessed through the OpenRouter gateway, with Fireworks as the only allowed provider.
-Its low level sets the reasoning effort to \emph{none}, which disables reasoning, and its high level sets the effort to \emph{high}.
+% RUN_LOG.md, gemini-3.8-flash_low: sent/returned google/gemini-3.8-flash, provider google-ai-studio, allow_fallbacks false; reasoning {"effort": "low"};
+%   thinking tokens 0 in 179/180 queries, query 67: 1,017 (mean 5.7).
+% OpenRouter reasoning guide: "OpenRouter maps the reasoning.effort parameter directly to Google's thinkingLevel values."
+Gemini 3.8 Flash and DeepSeek-V4.1-Flash are accessed through the OpenRouter gateway, each pinned to a single provider (Google AI Studio and Fireworks, respectively) without fallback to other providers.
+For Gemini 3.8 Flash, OpenRouter maps the requested reasoning effort to the Gemini thinking level.
+At the low level, Gemini 3.8 Flash produced reasoning tokens for only one of the 180 queries (1,017 tokens), so in practice it planned without reasoning.
+DeepSeek-V4.1-Flash at the low level sets the reasoning effort to \emph{none}, which disables reasoning, and at the high level sets it to \emph{high}.
 Because these settings are not equivalent across providers, we compare the two levels within each model rather than across models, and we use the terms \emph{low} and \emph{high} reasoning throughout.
 \mention{DeepSeek-V4-Pro is optional and has not been run; remove its rows if it is not run.}
 
@@ -55,15 +66,16 @@ Because these settings are not equivalent across providers, we compare the two l
 % Repo: postprocess/parsing.py hard-codes model_name='gpt-4-1106-preview', temperature=0; -> element_extraction.py -> combination.py -> evaluation/eval.py.
 % OpenAI deprecations page: gpt-4-1106-preview shut down on October 23, 2026.
 % RUN_LOG.md (corrected in result@66b7727, 3/12): parser gpt-4o of GitHub Copilot via 9router (alias gh/gpt-4o), API returned gpt-4o-2024-11-20 for all 180+180 plans, temperature 0;
-%   0 plans parsed to None; 0 parse errors; format_check.py: no errors.
+%   0 plans parsed to None; 0 parse errors; format_check.py: no errors. Gemini low (4/12): gpt-4o-2024-11-20 in 180/180 calls, 0 parse errors.
+% results/parser_prompt_check.csv (result@d43828b): reported prompt_tokens minus tiktoken o200k count = 2,011 in 540/540 parser calls.
 % RUN_LOG.md, high: 2 calls (queries 132, 136) failed with a provider 502 error, were rerun, and the new plans are scored.
 The models write their plans in natural language.
 As in the original pipeline, an LLM parser converts each plan into the structured format required by the evaluator, and the official evaluation script then checks the structured plan.
 The original study used GPT-4-Turbo as the parser~\cite{pmlr-v235-xie24j}, but this model snapshot (\texttt{gpt-4-1106-preview}) was shut down on 23 October 2026\footnote{\url{https://developers.openai.com/api/docs/deprecations}, accessed 2 December 2026.}.
 We therefore use GPT-4o (\texttt{gpt-4o-2024-11-20}) with a temperature of 0 and the original conversion prompt.
-\mention{Parser is reached through the GitHub Copilot API via a third-party gateway (RUN\_LOG, corrected 3/12). Keep ``original conversion prompt'' only if E's check (plan file, step 3b) shows the gateway adds nothing to the prompt; decide whether to name the access route.}
-\mention{Confirm with E that the same parser is used for the Gemini and GPT runs.}
-All 360 DeepSeek-V4.1-Flash plans were parsed without error, and no manual correction was needed.
+\mention{Parser is reached through the GitHub Copilot API via a third-party gateway (RUN\_LOG, corrected 3/12). E's check: reported prompt length minus own token count is a constant 2{,}011 in all 540 parser calls. A constant offset rules out content that varies by query, but not a fixed text added by the gateway; agree on the wording and on whether to name the access route.}
+\mention{Same parser confirmed for Gemini low (RUN\_LOG, 4/12); confirm for GPT-6 Sol after its run.}
+All 540 plans scored so far (360 from DeepSeek-V4.1-Flash and 180 from Gemini 3.8 Flash) were parsed without error, and no manual correction was needed.
 Two calls at the high level failed with a provider error; both queries were run again and the new plans are the ones scored.
 
 \subsection{Metrics}\label{sec:metrics}
@@ -76,26 +88,29 @@ The commonsense checks cover eight dimensions; the hard constraints are the user
 The \emph{final pass rate} (FPR) is the share of plans that satisfy all commonsense and hard constraints, and is our main metric.
 % results/table2_cost.csv: cost = OpenRouter usage.cost (billed), plan generation only, parser not included.
 To answer RQ2, we also record the input, output and reasoning tokens returned with each response and the cost billed for each call.
-\mention{Price basis for Gemini and GPT (billed cost vs.\ list price, Gemini introductory price until 31 Dec 2026) to be agreed when those runs are done.}
+\mention{Gemini 3.8 Flash was billed at Google's introductory price (0.75/3.75 USD per million input/output tokens, valid until 31 Dec 2026; RUN\_LOG / table2\_cost.csv). Agree whether to keep billed cost or also report the standard list price.}
 
 \subsection{Results}\label{sec:results}
 \input{tables/table1}
 
-% All numbers below: results/table1_metrics.csv, table2_cost.csv, per_query_*.jsonl (branch result, fa5718f);
-% recomputed from per_query files and diem_validation.txt (eval.py output) on 2 December: identical.
+% All numbers below: results/table1_metrics.csv, table2_cost.csv, per_query_*.jsonl (branch result, d43828b);
+% recomputed from per_query files and diem_validation.txt (eval.py output) on 2 and 4 December: identical.
 \paragraph{RQ1: Progress since 2024.}
 Table~\ref{tab:main} compares all configurations with GPT-4-Turbo under the same sole-planning protocol.
-DeepSeek-V4.1-Flash delivers a plan for every query and reaches a final pass rate of 8.3\% at the low level and 17.2\% at the high level (15 and 31 of 180 queries), compared with 4.4\% for GPT-4-Turbo~\cite{pmlr-v235-xie24j}.
-\needresult{}: Gemini 3.8 Flash and GPT-6 Sol; best configuration overall.
+Every configuration run so far delivers a plan for every query and exceeds the 4.4\% of GPT-4-Turbo~\cite{pmlr-v235-xie24j}.
+Gemini 3.8 Flash at the low level reaches the highest final pass rate, 27.2\% (49 of 180 queries), although it reasoned on only one query.
+DeepSeek-V4.1-Flash reaches 8.3\% at the low level and 17.2\% at the high level (15 and 31 queries).
+\needresult{}: Gemini 3.8 Flash high and GPT-6 Sol.
 Figure~\ref{fig:level} breaks the final pass rate down by difficulty level.
-At the high level, DeepSeek-V4.1-Flash passes 13 of the 60 easy queries and 9 each of the medium and hard queries, against 8, 3 and 4 at the low level.
+Gemini 3.8 Flash at the low level passes 24 of the 60 easy queries, 16 medium and 9 hard queries; DeepSeek-V4.1-Flash passes 8, 3 and 4 at the low level and 13, 9 and 9 at the high level.
+For both models the pass rate is highest on the easy queries.
 
-% Figure 1: results/fig1_fpr_by_level.png (E), copied to figures/. DeepSeek only for now.
+% Figure 1: results/fig1_fpr_by_level.pdf (E, result@d43828b, made by ve_fig1.py), copied to figures/.
 \begin{figure}[t]
 \centering
-% ALT: Bar chart of the final pass rate by difficulty level (easy, medium, hard) for DeepSeek-V4.1-Flash at the low and high reasoning levels, with the number of passed queries out of 60 above each bar: low 8, 3, 4; high 13, 9, 9.
-\includegraphics[width=\linewidth]{figures/fig1_fpr_by_level.png}
-\caption{Final pass rate on the TravelPlanner validation set by difficulty level (60 queries per level); numbers above the bars are passed queries. \needresult{}: Gemini 3.8 Flash and GPT-6 Sol.}
+% ALT: Bar chart of the final pass rate by difficulty level (easy, medium, hard) for each configuration run so far, with the number of passed queries out of 60 above each bar: Gemini 3.8 Flash low 24, 16, 9; DeepSeek-V4.1-Flash low 8, 3, 4; DeepSeek-V4.1-Flash high 13, 9, 9.
+\includegraphics[width=\linewidth]{figures/fig1_fpr_by_level.pdf}
+\caption{Final pass rate on the TravelPlanner validation set by difficulty level (60 queries per level); numbers above the bars are passed queries. \needresult{}: Gemini 3.8 Flash high and GPT-6 Sol.}
 \label{fig:level}
 \end{figure}
 
@@ -108,10 +123,33 @@ At the high level the model produces 7,878 reasoning tokens per query on average
 \input{tables/table2}
 
 \subsection{Error Analysis}\label{sec:analysis}
-% Scheduled for 3--4/12 (Google Doc). Data: results/per_query_*.jsonl, results/error_examples.md.
-% Notes computed on 2 December from per_query_deepseek-v4-flash_{low,high}.jsonl (not yet in the text):
-%   commonsense failures low: Minimum Nights Stay 107, Non-conf. Transportation 52, Diverse Restaurants 40, Within Sandbox 31;
-%   high: Diverse Restaurants 119, Non-conf. Transportation 46, Within Sandbox 35, Reasonable City Route 9, Minimum Nights Stay 3;
-%   hard failures low: Budget 47, Room Rule 32, Cuisine 9, Room Type 5, Transportation 3; high: Budget 4, Room Rule 2;
-%   final pass: 27 queries only at high, 11 only at low, 4 at both.
-\TBD{RQ3: most frequently violated constraints per configuration (commonsense vs. hard, budget in particular); 2--3 failed plans; low vs. high reasoning}
+% Sources: results/error_counts.csv, paired_low_high.csv, error_examples.md (result@d43828b, E);
+%   recomputed by W from per_query_*.jsonl on 4 December: identical.
+% eval.py: hard_eval only if commonsense is_not_absent and is_valid_information_in_sandbox pass.
+% Constraint definitions: Xie et al. (2024), constraint description table (local paper_full_text.txt l.387-394); global constraints: Sec. 5 ("Global constraints
+%   'Minimum Nights Stay' and 'Budget' demand a holistic approach to planning").
+% W, 4 December, from per_query: failed plans with exactly one violated checked constraint: DeepSeek low 58/165, DeepSeek high 95/149
+%   (69 Diverse Restaurants only), Gemini low 93/131 (53 Budget only). Paired DeepSeek: only_low 11 -> 10 fail Diverse Restaurants at high.
+To answer RQ3, Table~\ref{tab:errors} lists how often each constraint is violated.
+The official evaluator checks the hard constraints of a plan only if the plan passes the \emph{Within Sandbox} and \emph{Complete Information} checks, so the hard-constraint rates are computed over the plans that were checked.
+
+\input{tables/table_errors}
+
+\paragraph{Hard constraints.}
+The budget is the hard constraint violated in the most plans for Gemini 3.8 Flash at the low level (73 plans, 49.7\% of the checked plans) and for DeepSeek-V4.1-Flash at the high level (4 plans).
+At the low level, DeepSeek-V4.1-Flash violates the budget in 47 plans and the room rule in 32, which is 55.2\% of the checked plans with a room rule.
+With high reasoning, DeepSeek-V4.1-Flash nearly eliminates violations of all hard constraints: budget violations fall from 47 to 4 plans and room-rule violations from 32 to 2.
+
+\paragraph{Commonsense constraints.}
+At the low level, the most frequent commonsense violation of both models is \emph{Minimum Nights Stay} (59.4\% for DeepSeek-V4.1-Flash, 22.8\% for Gemini 3.8 Flash), which requires each accommodation to be booked for at least its minimum number of nights.
+Xie et al.~\cite{pmlr-v235-xie24j} describe this constraint and the budget as global constraints that require planning the trip as a whole.
+With high reasoning, DeepSeek-V4.1-Flash violates \emph{Minimum Nights Stay} in only 3 plans, but it repeats a restaurant (\emph{Diverse Restaurants}) in 66.1\% of its plans, against 22.2\% at the low level.
+This accounts for the fall in its commonsense macro pass rate, even though its final pass rate rises.
+\emph{Within Sandbox}, which flags information that does not exist in the sandbox, fails in 17.2\% to 19.4\% of the plans in all three configurations and does not decrease with high reasoning.
+
+\paragraph{Near misses and examples.}
+Many failed plans violate only one of the checked constraints: 93 of the 131 failed plans of Gemini 3.8 Flash (53 of them only the budget) and 95 of the 149 failed plans of DeepSeek-V4.1-Flash at the high level (69 of them only \emph{Diverse Restaurants}).
+For DeepSeek-V4.1-Flash, 27 queries pass only at the high level, 11 only at the low level and 4 at both.
+In 10 of the 11 queries that pass only at the low level, the high-level plan repeats a restaurant.
+For example, for a three-day solo trip from Detroit to San Diego with a budget of \$3,000, the low-level plan costs \$3,126, while the high-level plan stays within the budget (\$2,925) but serves the same restaurant twice.
+\needresult{}: Gemini 3.8 Flash high and GPT-6 Sol; paired comparison for Gemini.
