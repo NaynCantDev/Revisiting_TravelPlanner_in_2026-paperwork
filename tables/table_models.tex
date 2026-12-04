@@ -1,17 +1,18 @@
 % Model identifiers, run dates and settings come from RUN_LOG.md (results/, branch result, fa5718f).
 % Low/high settings: Google Doc scope + provider docs (accessed 2026-11-30); DeepSeek: RUN_LOG.md (OpenRouter reasoning effort).
+% Gemini: sent as OpenRouter reasoning.effort, mapped by OpenRouter to Google's thinkingLevel (RUN_LOG Gemini trial 3/12; OpenRouter reasoning-tokens guide).
 % DeepSeek-V4-Pro row is optional (decided 30/11) and has not been run (RUN_LOG.md, 2 December).
 % ALT: Table listing each evaluated model, the identifier returned by its API, and the parameter values used for the low and high reasoning levels.
 \begin{table}[t]
 \centering
-\caption{Models and reasoning settings. Identifiers are those returned by the APIs at run time. DeepSeek-V4.1-Flash was run on 1~December~2026 through OpenRouter (provider: Fireworks); run dates of the other models: \needresult. Temperature and output limits are given in Section~\ref{sec:setup}.}
+\caption{Models and reasoning settings. Identifiers are those returned by the APIs at run time. DeepSeek-V4.1-Flash was run on 1~December~2026 through OpenRouter (provider: Fireworks); run dates of the other models: \needresult. Temperature and output limits are given in Section~\ref{sec:setup}. $^{*}$Mapped by OpenRouter to the Gemini thinking level.}
 \label{tab:models}
 \small
 \begin{tabular}{lllcc}
 \toprule
 Model & API identifier & Parameter & Low & High \\
 \midrule
-Gemini 3.8 Flash & \needresult & \texttt{thinking\_level} & low & high \\
+Gemini 3.8 Flash & \needresult & reasoning effort$^{*}$ & low & high \\
 GPT-6 Sol & \needresult & \texttt{reasoning.effort} & none & high \\
 DeepSeek-V4.1-Flash & \texttt{deepseek-v4.1-flash-1017} & reasoning effort & none & high \\
 DeepSeek-V4-Pro & \needresult & \multicolumn{3}{c}{optional, not run} \\
