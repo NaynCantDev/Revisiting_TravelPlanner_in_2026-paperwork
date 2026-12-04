@@ -1,12 +1,14 @@
 \section{Conclusion}\label{sec:conclusion}
 % Structure: Google Doc, "Dan y paper > Conclusion" (answers to RQ1-RQ3; limitations; future work).
-% Numbers: results/table1_metrics.csv, table2_cost.csv (branch result, fa5718f). Draft of 2 December: only DeepSeek-V4.1-Flash has been run.
+% Numbers: results/table1_metrics.csv, table2_cost.csv, error_counts.csv (branch result, d43828b). Draft of 4 December: DeepSeek-V4.1-Flash (low, high) and Gemini 3.8 Flash (low) have been run.
 We re-evaluated recent LLMs on TravelPlanner under the original sole-planning protocol, with the Direct strategy and the official evaluator.
-On RQ1, DeepSeek-V4.1-Flash reaches a final pass rate of 17.2\% at the high reasoning level, against 4.4\% for GPT-4-Turbo in 2024, but still fails on more than four out of five validation queries.
-\needresult{}: Gemini 3.8 Flash and GPT-6 Sol.
+On RQ1, every configuration run so far exceeds the 4.4\% of GPT-4-Turbo in 2024; the best, Gemini 3.8 Flash at the low level, reaches a final pass rate of 27.2\%, but still fails on almost three out of four validation queries.
+\needresult{}: Gemini 3.8 Flash high and GPT-6 Sol.
 On RQ2, the high level roughly doubles the final pass rate of DeepSeek-V4.1-Flash (from 8.3\% to 17.2\%) at about 5.9 times the cost per query, with the gain concentrated on hard constraints.
 \needresult{}: Gemini 3.8 Flash and GPT-6 Sol.
-On RQ3, \TBD{main failure types from the error analysis (Section~\ref{sec:analysis}), scheduled for 3--4 December}.
+On RQ3, the budget and the minimum-nights rule, which both require planning the trip as a whole, remain the main sources of failure at the low level; high reasoning removes most of these violations for DeepSeek-V4.1-Flash but leads it to repeat restaurants, and plans that mention information not in the sandbox stay at 17--19\% in all configurations.
+Many failed plans violate a single constraint, which suggests that a simple check of the final plan could recover a part of them.
+\mention{Last sentence is an interpretation (not tested); keep as outlook or remove.}
 
 \paragraph{Limitations.}
 % Normal approximation: 1.96*sqrt(p(1-p)/180) = 7.3 points at p=0.5, 5.5 at p=0.172 (computed 2 December).
@@ -15,7 +17,7 @@ First, we evaluate only the sole-planning mode, which gives the model all refere
 Second, we use only the 180 validation queries; with this sample size, the 95\% confidence interval of a final pass rate around 17\% spans about $\pm$5.5 points, so small differences between configurations should be read with care.
 Third, each configuration is run once, and at the high level the temperature is left at the provider default, so repeated runs may give different results.
 Fourth, the parser differs from the one used in 2024 because the original model is no longer available (Section~\ref{sec:eval}), which may affect the comparison with the 2024 baseline.
-Fifth, DeepSeek-V4.1-Flash was served by a third-party provider through an API gateway, and its low and high levels also differ in temperature and token budget (Section~\ref{sec:setup}).
+Fifth, the models were reached through an API gateway, DeepSeek-V4.1-Flash was served by a third-party provider, and the low and high levels of DeepSeek-V4.1-Flash also differ in temperature and token budget (Section~\ref{sec:setup}).
 \mention{Re-check this list once the Gemini and GPT runs are done; add any deviation reported in RUN\_LOG.md.}
 
 \paragraph{Future work.}

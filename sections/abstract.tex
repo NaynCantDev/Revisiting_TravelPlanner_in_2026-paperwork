@@ -8,7 +8,7 @@ When the benchmark was released, GPT-4-Turbo reached a final pass rate of only 0
 Newer large language models (LLMs) expose adjustable reasoning levels, but the sole-planning results we found cover only earlier models, and no study we reviewed compares the reasoning levels of one model on the end-to-end final pass rate.
 % S3 method. Source: Google Doc, "Pham vi thuc nghiem da chot"; DeepSeek model actually run: RUN_LOG.md (deepseek-v4.1-flash-1017).
 We re-evaluate Gemini 3.8 Flash, GPT-6 Sol, and DeepSeek-V4.1-Flash in the sole-planning mode with the Direct strategy on the 180 validation queries, running each model at a low and a high reasoning level and scoring all plans with the official evaluator and a single fixed parser.
-\mention{Only DeepSeek-V4.1-Flash has been run (RUN\_LOG.md, 2 December); keep the model list in line with the runs that are completed.}
+\mention{Run so far (RUN\_LOG.md, 4 December): DeepSeek-V4.1-Flash low and high, Gemini 3.8 Flash low. Keep the model list in line with the runs that are completed.}
 % S4 results. All numbers from results/table1_metrics.csv, results/table2_cost.csv, results/per_query_*.jsonl.
 The best configuration reaches a final pass rate of \needresult\%, compared with 4.4\% in 2024.
 Moving from low to high reasoning changes the final pass rate by \needresult{} points while using \needresult{} times as many tokens per query.
