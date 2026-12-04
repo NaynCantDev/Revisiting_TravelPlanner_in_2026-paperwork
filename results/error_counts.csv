@@ -1,4 +1,17 @@
 ﻿config,constraint_type,constraint,n_checked,n_failed,fail_rate_pct
+gemini-3.8-flash_low,commonsense,Within Sandbox,180,32,17.78
+gemini-3.8-flash_low,commonsense,Complete Information,180,1,0.56
+gemini-3.8-flash_low,commonsense,Within Current City,180,0,0.0
+gemini-3.8-flash_low,commonsense,Reasonable City Route,180,0,0.0
+gemini-3.8-flash_low,commonsense,Diverse Restaurants,180,1,0.56
+gemini-3.8-flash_low,commonsense,Diverse Attractions,180,0,0.0
+gemini-3.8-flash_low,commonsense,Non-conf. Transportation,180,19,10.56
+gemini-3.8-flash_low,commonsense,Minimum Nights Stay,180,41,22.78
+gemini-3.8-flash_low,hard,Budget,147,73,49.66
+gemini-3.8-flash_low,hard,Room Rule,62,3,4.84
+gemini-3.8-flash_low,hard,Cuisine,41,1,2.44
+gemini-3.8-flash_low,hard,Room Type,56,0,0.0
+gemini-3.8-flash_low,hard,Transportation,45,0,0.0
 deepseek-v4-flash_low,commonsense,Within Sandbox,180,31,17.22
 deepseek-v4-flash_low,commonsense,Complete Information,180,3,1.67
 deepseek-v4-flash_low,commonsense,Within Current City,180,0,0.0

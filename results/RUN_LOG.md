@@ -70,12 +70,15 @@ Tên model trong code là `deepseek-v4.1-flash-reasoning-high`.
 
 ## Kiểm prompt của parser (Bước 3b, 3/12)
 
-**Kết quả: hiệu luôn bằng 2.011 ở cả 360/360 lời gọi parse của DeepSeek. Không có chữ nào bị chèn vào prompt của parser.**
+**Kết quả: hiệu luôn bằng 2.011 ở cả 540/540 lời gọi parse. Không có chữ nào bị chèn vào prompt của parser.**
 
-- Cách kiểm: dựng lại đúng prompt parse của từng câu (câu hệ thống + prompt chuyển đổi lấy từ hàm gốc + plan), đếm token bằng tiktoken với bộ từ vựng `o200k_base`, rồi lấy `prompt_tokens` trong `proxy_parse_validation.jsonl` trừ đi.
+- Hằng số chênh lệch 2.011; trung bình 2.011,0; lệch chuẩn 0,0. Dưới ngưỡng 2.020 của W.
+- Làm đúng cách W ghi (sắp xếp danh sách token đếm được và danh sách `prompt_tokens`, rồi trừ theo thứ hạng): 540 cặp, hiệu nhỏ nhất 2.011, lớn nhất 2.011, trung bình 2.011,0, lệch chuẩn 0,0. Cùng kết quả.
+- Cách kiểm: dựng lại đúng prompt parse của từng câu (câu hệ thống + prompt chuyển đổi lấy từ hàm gốc + plan), đếm token bằng tiktoken với bộ từ vựng `o200k_base`, rồi lấy `prompt_tokens` trong `proxy_parse_validation.jsonl` (chỉ các lời gọi HTTP 200) trừ đi.
 - 2.011 = 2.000 (số 9router cộng ảo vào mọi câu trả lời) + 11 (khung hội thoại 2 tin nhắn của OpenAI).
-- Số lời gọi đã kiểm: `deepseek-v4-flash_low` 180, `deepseek-v4-flash_high` 180. Từng dòng ở `parser_prompt_check.csv`.
-- Log cũ không ghi số câu, nên lời gọi được ghép với câu theo độ dài câu trả lời và giờ. 356 lời gọi chỉ có một cách ghép; 4 lời gọi (câu 23, 24, 124, 125 của low) là 2 cặp cùng độ dài, xong cùng lúc nên đổi chỗ được.
+- Số lời gọi đã kiểm: `gemini-3.8-flash_low` 180, `deepseek-v4-flash_low` 180, `deepseek-v4-flash_high` 180. Từng dòng ở `parser_prompt_check.csv`.
+- Log của DeepSeek không ghi số câu, nên lời gọi được ghép với câu theo độ dài câu trả lời và giờ. 356 lời gọi chỉ có một cách ghép; 4 lời gọi (câu 23, 24, 124, 125 của low) là 2 cặp cùng độ dài, xong cùng lúc nên đổi chỗ được.
+- 180 lời gọi (`gemini-3.8-flash_low`) có sẵn số câu trong log, không phải ghép.
 - Phần không thấy được: chuyện gì xảy ra bên trong máy chủ GitHub sau khi nhận prompt.
 - Từ lần parse sau, proxy ghi sẵn số câu (`idx`) vào log (`proxy_parse_ghi_idx.py`).
 
@@ -102,9 +105,42 @@ Tên model trong code là `deepseek-v4.1-flash-reasoning-high`.
 | 5, giới hạn token | `MAX_OUT = 32000` | Lượt thử 36.864; chạy đủ 65.536 (W 3/12). Phần trả lời vẫn cắt về 4096 |
 | Kế hoạch 2/12, Bước 1 điều kiện 2 | token suy nghĩ lớn hơn 0 ở cả hai mức | W đổi ngày 3/12: low được phép bằng 0, high phải cao rõ rệt so với low |
 
-## gemini-3.8-flash_low / gemini-3.8-flash_high
+## gemini-3.8-flash_low
 
-**Mới chạy thử 3 câu (1, 81, 161) ở mỗi mức, ngày 3/12/2026. Chưa chạy đủ 180 câu**, đang chờ Nayn quyết định ngân sách. Bảng 1, Bảng 2 và Hình 1 vẫn ghi hai cấu hình này là "chưa chạy".
+Tên model trong code là `gemini-3.8-flash-reasoning-low`. Log nằm ở `gemini-3.8-flash_sole-planning/reasoning-low/`.
+
+- **Ngày chạy (giờ VN):** 4/12/2026, 09:44–09:52 (180 lời gọi). Chạy 2 luồng.
+- **Đường chạy:** sole-planning, strategy direct. `chay_sole_song_song.py` gọi module gốc `tools/planner/sole_planning.py`, mỗi câu 1 lời gọi, không dùng công cụ nào.
+- **Model ID:**
+  - Gửi lên: `google/gemini-3.8-flash`, qua OpenRouter, ghim nhà cung cấp `google-ai-studio`, `allow_fallbacks: false`.
+  - API trả về ở cả 180 lời gọi: `google/gemini-3.8-flash`, nhà cung cấp Google AI Studio.
+- **Tham số:** `reasoning: {"effort": "low"}`; temperature **không gửi** (code gốc vẫn gửi 0, proxy bỏ); `max_tokens` 65.536, phần trả lời cắt về 4096 token như code gốc.
+- **Parser:** gpt-4o của GitHub Copilot, gọi qua 9router với tên `gh/gpt-4o`, temperature 0. API trả về `gpt-4o-2024-11-20` ở 180 lời gọi, trên tổng 180 lời gọi thành công.
+  - Log có số câu (`idx`) ở 180/180 lời gọi.
+  - Parse được 180 câu: 4/12/2026, 09:56–10:00.
+  - GitHub không chặn lần nào.
+- **Commit hash của repo TravelPlanner:** 98f73a461676cec96ee24eaf28476e6a0e5bf91e
+- **Số query lỗi API:** 0
+- **Số query parse lỗi:** 0.
+  - Câu có plan mà JSON rỗng: không có. Số ngày trong JSON khác plan gốc [câu, plan, JSON]: không có.
+  - Chuyến bay có trong JSON mà plan không có: không có. Chuyến bay có trong plan mà JSON không có (phải xem tay): không có.
+- **Điểm (`combination.py` và `eval.py` gốc):**
+
+| Delivery | Commonsense micro | Commonsense macro | Hard micro | Hard macro | Final Pass |
+|---:|---:|---:|---:|---:|---:|
+| 100.0 | 93.47 | 57.78 | 65.24 | 40.56 | 27.22 (49/180) |
+
+- **`format_check.py` gốc trên file nộp:** không lỗi (180 plan).
+- **Tổng thời gian sinh:** 8,2 phút.
+- **Tổng chi phí:** 1,2988 USD cho 180 lời gọi ra plan (`usage.cost` của OpenRouter).
+- **Ghi chú:**
+  - Token suy nghĩ trung bình 5,7 mỗi câu, nhiều nhất 1.017; 179/180 câu có 0 token suy nghĩ. Câu có suy nghĩ: 67 (1.017 token).
+  - Câu chạm trần `max_tokens` (finish_reason length): không có. Câu trả lời bị cắt về 4096 token: không có; dài nhất 762 token.
+  - Câu không có plan: không có. 'Max Token Length Exceeded.': không có (prompt dưới 12.000 token theo cách đếm của code gốc; prompt giống DeepSeek, dài nhất 10.824).
+
+## gemini-3.8-flash: lượt thử 3 câu ở mỗi mức (3/12)
+
+Lượt thử trước khi chạy đủ 180 câu. Đã chạy đủ: low (mục riêng ở trên). Chưa chạy đủ: high, chờ Nayn quyết định ngân sách; bảng và hình ghi "chưa chạy".
 
 Tên model trong code là `gemini-3.8-flash-reasoning-low` và `gemini-3.8-flash-reasoning-high`. Log nằm ở `gemini-3.8-flash_sole-planning/` (file `*_thu_*` và thư mục `thu/`).
 
@@ -121,7 +157,7 @@ Tên model trong code là `gemini-3.8-flash-reasoning-low` và `gemini-3.8-flash
 
   - Tên chuẩn của OpenRouter: `google/gemini-3.8-flash-20260902`. Nhà cung cấp đã ghim: 0.75 / 3.75 USD mỗi triệu token vào / ra, ra tối đa 65.536 token.
 - **Tham số đã gửi ở lượt thử:** low `reasoning: {"effort": "low"}`, high `reasoning: {"effort": "high"}`; `max_tokens` 36.864 ở cả hai mức, phần trả lời cắt về 4096 token như code gốc.
-  - **Khi chạy đủ 180 câu: `max_tokens` 65.536 ở cả hai mức** (W 3/12), phần trả lời vẫn cắt về 4096. 65.536 = 4096 + 61.440. Câu nào chạm 65.536 thì giữ plan đó, ghi số câu vào đây, không chạy lại. Con số 65.536 chưa được thử bằng lời gọi thật.
+  - **Khi chạy đủ 180 câu: `max_tokens` 65.536 ở cả hai mức** (W 3/12), phần trả lời vẫn cắt về 4096. 65.536 = 4096 + 61.440. Câu nào chạm 65.536 thì giữ plan đó, ghi số câu vào đây, không chạy lại.
 - **Temperature: không gửi ở cả hai mức.** Code gốc vẫn gửi 0, proxy bỏ (6/6 request không có temperature). Google ghi 3.8 Flash bỏ qua tham số này:
   - "These parameters are ignored by the backend" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-flash, bản cập nhật 2026-12-01)
   - Gemini API, là đường Google AI Studio đang dùng: temperature, top_p, top_k "deprecated and ignored" (https://aistudio.google.com/docs/whats-new-gemini-3.6)

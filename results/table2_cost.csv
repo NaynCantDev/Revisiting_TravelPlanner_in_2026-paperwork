@@ -1,5 +1,5 @@
 ﻿config,status,n_queries,avg_input_tokens_per_query,avg_output_tokens_per_query_incl_reasoning,avg_reasoning_tokens_per_query,avg_visible_output_tokens_per_query,avg_cost_usd_per_query,total_cost_usd_billed,total_cost_usd_at_deepseek_official_price,avg_seconds_per_query,run_date,model_id_sent,note
-gemini-3.8-flash_low,chưa chạy,,,,,,,,,,,,
+gemini-3.8-flash_low,đã chạy,180,7322.0,463.8,5.7,458.1,0.007215,1.2988,,5.4,2026-12-04 (VN time),"google/gemini-3.8-flash (OpenRouter, Google AI Studio)","billed = OpenRouter usage.cost (Google AI Studio 0.75/3.75 USD per 1M tokens in/out). Cost covers plan generation only, parser not included (gpt-4o via GitHub Copilot through 9router, no per-call charge)."
 gemini-3.8-flash_high,chưa chạy,,,,,,,,,,,,
 gpt-6-sol_low,chưa chạy,,,,,,,,,,,,
 gpt-6-sol_high,chưa chạy,,,,,,,,,,,,
