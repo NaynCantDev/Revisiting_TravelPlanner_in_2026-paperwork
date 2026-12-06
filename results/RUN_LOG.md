@@ -11,6 +11,7 @@ Tên model trong code là `deepseek-v4.1-flash-reasoning-none`.
   - Gửi lên: `deepseek/deepseek-v4.1-flash-1017`, qua OpenRouter, ghim nhà cung cấp Fireworks, không cho chuyển nhà cung cấp khác.
   - API trả về: `deepseek/deepseek-v4.1-flash-1017`, nhà cung cấp Fireworks.
 - **Tham số:** `reasoning: {"effort": "none"}`, temperature=0, max_tokens=4096. Mỗi câu 1 lời gọi, chạy 10 luồng.
+  - (Thêm 6/12) Temperature 0 có được gửi ở cả 180 lời gọi: thân request nguyên văn `reasoning-none/nguyen_van_sinh_validation.jsonl` ghi `"temperature": 0.0` ở 180/180 dòng. Trong log `reasoning-none/proxy_sinh_validation.jsonl` không có trường `temperature_gui`, chỉ vì lượt này chạy trước khi trường đó được thêm vào proxy (cũng ngày 1/12, trước lượt high). Thiếu trường đó không có nghĩa là temperature không được gửi.
 - **Parser:** gpt-4o của GitHub Copilot, gọi qua 9router với tên `gh/gpt-4o` (API trả về `gpt-4o-2024-11-20` ở cả 180 câu), temperature 0. Chỉ có một đường này. (Sửa 2/12: trước đây ghi nhầm là "GitHub Models"; 9router không có đường GitHub Models.)
   - Đã parse xong 180/180 câu, chia hai đợt: 120 câu lúc 09:40–09:42 và 60 câu lúc 18:28–18:29.
   - Giữa hai đợt, GitHub chặn vì hết lượt (lỗi 429), bắt đầu lúc 09:42. 09:47 là lúc script tự dừng (5 phút không có lời gọi nào thành công), không phải lúc hết bị chặn; bị chặn bao lâu thì không biết. Các câu bị chặn được parse lại ở đợt sau.
