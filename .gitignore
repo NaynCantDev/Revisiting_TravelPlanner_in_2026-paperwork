@@ -9,6 +9,8 @@
 *.synctex.gz
 *.toc
 *.pdf
+# ...but keep figures included by the paper (fix 7/12: fig1 PDF was silently ignored in 41d77cd)
+!figures/*.pdf
 # Template class files come from the Overleaf / EAI template, not from this repo
 llncs.cls
 splncs04.bst

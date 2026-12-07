@@ -129,7 +129,7 @@ Kế hoạch được sinh bằng module sole-planning chưa chỉnh sửa của
 Mỗi mô hình và mức suy luận được chạy một lần trên cả 180 truy vấn.
 
 Mã gốc đặt temperature bằng 0 và giới hạn output ở 4.096 token.
-Reasoning token được tính vào giới hạn này¹. Vì vậy, khi mô hình có thể suy luận, chúng tôi nâng giới hạn lên nhưng vẫn cắt phần trả lời hiển thị ở 4.096 token.
+Reasoning token được tính vào giới hạn này¹. Vì vậy, khi mô hình có thể suy luận, chúng tôi nâng giới hạn lên nhưng vẫn cắt phần trả lời hiển thị ở 4.096 token, đếm bằng tokenizer `cl100k_base`.
 Giới hạn là 36.864 token (4.096 cộng 32.768 cho phần suy luận) với DeepSeek-V4.1-Flash ở mức cao, và 65.536 token ở cả hai mức của Gemini 3.8 Flash. Con số 65.536 là độ dài output tối đa của Gemini 3.8 Flash².
 DeepSeek-V4.1-Flash ở mức thấp, khi suy luận bị tắt, giữ nguyên giới hạn gốc.
 Không phản hồi nào chạm tới giới hạn token của nó, và không câu trả lời hiển thị nào bị cắt.
@@ -182,7 +182,7 @@ Hai lời gọi ở mức cao bị lỗi từ phía nhà cung cấp; cả hai tr
 
 ##### 3.4. Các chỉ số (Metrics)
 Chúng tôi báo cáo sáu chỉ số của benchmark gốc [Xie et al., 2024].
-*Delivery rate* là tỉ lệ truy vấn mà đầu ra sau parse là một kế hoạch không rỗng, đúng định dạng mong đợi.
+*Delivery rate* là tỉ lệ truy vấn mà đầu ra sau parse là một kế hoạch không rỗng.
 *Commonsense pass rate* và *hard constraint pass rate* đều được báo cáo ở hai dạng: micro pass rate là tỉ lệ ràng buộc đạt trên tổng số ràng buộc được kiểm tra, còn macro pass rate là tỉ lệ kế hoạch đạt mọi ràng buộc thuộc loại đó.
 Các phép kiểm commonsense bao gồm tám khía cạnh; hard constraints là các nhu cầu người dùng nêu trong truy vấn.
 *Final pass rate* (FPR) là tỉ lệ kế hoạch thỏa mọi commonsense và hard constraint, và là chỉ số chính của chúng tôi.
