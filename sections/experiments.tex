@@ -25,11 +25,12 @@ Each model and reasoning level is run once on all 180 queries.
 % Reasoning tokens count towards the output limit and are billed as output: OpenRouter reasoning-tokens guide;
 %   also OpenAI reasoning guide and Gemini thinking guide (accessed 1 December 2026).
 % DeepSeek create-chat-completion / thinking-mode guide: thinking mode does not support temperature.
+% proxy_openrouter_sole.py (report_changes): visible answer cut with tiktoken cl100k_base (cut_tokens).
 % RUN_LOG.md, gemini-3.8-flash_low (result@d43828b, 4/12): temperature not sent (original code sends 0, proxy drops it);
 %   max_tokens 65,536, answer cut at 4,096; 0 finish_reason length; longest answer 762 tokens.
 % Google, Gemini 3.8 Flash guide (docs.cloud.google.com, read 3/12): temperature/top_p/top_k "ignored by the backend"; max output 65,536.
 The original code sets the temperature to 0 and limits the output to 4,096 tokens.
-Reasoning tokens count towards this limit\footnote{\url{https://openrouter.ai/docs/guides/best-practices/reasoning-tokens}, accessed 2 December 2026.}, so whenever a model may reason we raise the limit while still truncating the visible answer at 4,096 tokens.
+Reasoning tokens count towards this limit\footnote{\url{https://openrouter.ai/docs/guides/best-practices/reasoning-tokens}, accessed 2 December 2026.}, so whenever a model may reason we raise the limit while still truncating the visible answer at 4,096 tokens, counted with the \texttt{cl100k\_base} tokenizer.
 The limit is 36,864 tokens (4,096 plus 32,768 for reasoning) for DeepSeek-V4.1-Flash at the high level and 65,536 tokens, the maximum output length of Gemini 3.8 Flash\footnote{\url{https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-8-flash}, accessed 3 December 2026.}, at both levels of that model.
 DeepSeek-V4.1-Flash at the low level, where reasoning is disabled, keeps the original limit.
 No response reached its token limit, and no visible answer was truncated.
@@ -81,8 +82,8 @@ Two calls at the high level failed with a provider error; both queries were run 
 \subsection{Metrics}\label{sec:metrics}
 % Xie et al. (2024), Sec. 3.4; evaluation/eval.py (validation: 1440 commonsense checks = 180 x 8, 420 hard-constraint checks).
 We report the six metrics of the original benchmark~\cite{pmlr-v235-xie24j}.
-% evaluation/eval.py: delivered = parsed plan is a non-empty list of day entries, each with 'current_city'.
-The \emph{delivery rate} is the share of queries for which the parsed output is a non-empty plan in the expected format.
+% evaluation/eval.py (98f73a4) line 79: `if tested_plan['plan']:` -> delivered = parsed plan is non-empty (corrected 7/12, reported by E).
+The \emph{delivery rate} is the share of queries for which the parsed output is a non-empty plan.
 The \emph{commonsense} and \emph{hard constraint pass rates} are each reported in two forms: the micro pass rate is the share of passed constraints among all constraints checked, and the macro pass rate is the share of plans that pass all constraints of that type.
 The commonsense checks cover eight dimensions; the hard constraints are the user needs stated in the query.
 The \emph{final pass rate} (FPR) is the share of plans that satisfy all commonsense and hard constraints, and is our main metric.
