@@ -1,0 +1,26 @@
+{
+ "ket_luan": "ON",
+ "ly_do": [],
+ "ghi_chu": [],
+ "model_name": "gemini-4-hydrogen-ag-high",
+ "model": "ag/gemini-4-hydrogen-high",
+ "suy_nghi": "high",
+ "tu": "2026-12-08 16:00:50",
+ "cau": "1",
+ "so_loi_goi_ok": 1,
+ "so_loi_goi": 1,
+ "token_suy_nghi_tb": 3434.0,
+ "token_prompt_that_tb": 4367.0,
+ "chenh_prompt_so_voi_openrouter": [
+  {
+   "cau": 1,
+   "chenh": 112
+  }
+ ],
+ "ti_le_suy_nghi_ag_or": 0.15372218989211692,
+ "model_tra_ve": {
+  "gemini-4-hydrogen": 1
+ },
+ "ho_model": "gemini-4-hydrogen",
+ "so_voi_or_cung_model": false
+}

@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/180 [00:00<?, ?it/s]
+ 33%|███▎      | 60/180 [00:00<00:00, 596.05it/s]
+ 94%|█████████▍| 169/180 [00:00<00:00, 882.83it/s]
+100%|██████████| 180/180 [00:00<00:00, 843.76it/s]

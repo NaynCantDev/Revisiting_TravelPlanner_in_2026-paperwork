@@ -1,0 +1,2 @@
+proxy: 127.0.0.1:18345 -> http://127.0.0.1:20128/v1 | model -> gh/gpt-4o | cắt stop=True max_tokens=True | log D:\TravelPlanner_retry\ket_qua_nhu_bai_goc\tp-gemini-4-hydrogen-high\20261209_193407\proxy_parse.jsonl
+proxy: ghi số câu (idx) vào log: có, nhận ra 180 plan
