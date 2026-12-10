@@ -1,2 +1,3 @@
 ﻿model,both_pass,only_low,only_high,neither
+gemini-3.8-flash,41,8,66,65
 deepseek-v4-flash,4,11,27,138

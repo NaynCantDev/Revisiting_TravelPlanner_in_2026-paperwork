@@ -21,7 +21,7 @@ RUN_LOG.md (written by hand). The scripts are on the private repo (folder `rti20
 | table1_metrics.csv | the 6 metrics of each configuration, plus the GPT-4-Turbo 2024 row | tao_results_6_cau_hinh.py |
 | table2_cost.csv | tokens, cost and time per query | tao_results_6_cau_hinh.py |
 | fig1_fpr_by_level.png, fig1_fpr_by_level.pdf | Final Pass Rate by difficulty (60 queries per level). Legend: low / high; no title. The PDF is vector, with real text | ve_fig1.py |
-| per_query_deepseek-v4-flash_low.jsonl, per_query_deepseek-v4-flash_high.jsonl, per_query_gemini-3.8-flash_low.jsonl | one line per query: each constraint passed or failed, the reason, and final_pass | tao_results_6_cau_hinh.py (the two DeepSeek files: tao_results_deepseek.py, 2/12) |
+| per_query_deepseek-v4-flash_low.jsonl, per_query_deepseek-v4-flash_high.jsonl, per_query_gemini-3.8-flash_low.jsonl, per_query_gemini-3.8-flash_high.jsonl | one line per query: each constraint passed or failed, the reason, and final_pass | tao_results_6_cau_hinh.py (the two DeepSeek files: tao_results_deepseek.py, 2/12) |
 | error_counts.csv | how many plans fail each of the 13 constraints, for each configuration | tao_phan_tich_loi.py |
 | paired_low_high.csv, paired_low_high_idx.json | for the same query: passed by both levels, by one level only, or by neither; the JSON lists the query numbers | tao_phan_tich_loi.py |
 | error_examples.md | 3 failed plans, chosen by a fixed rule (smallest query number that fits) (in Vietnamese) | tao_phan_tich_loi.py |
@@ -29,8 +29,8 @@ RUN_LOG.md (written by hand). The scripts are on the private repo (folder `rti20
 | openrouter_models_2026-12-03.json | OpenRouter's public data on google/gemini-3.8-flash and openai/gpt-6-sol: reasoning object, providers, prices, limits | lay_thong_tin_openrouter.py |
 | RUN_LOG.md | run date, model ID, parameters, errors, scores, differences from the plan (in Vietnamese) | Gemini, GPT and parser sections: tao_runlog_0412.py |
 
-- These files cover sole-planning only. In this mode DeepSeek (both levels) and Gemini low have been run in full.
-  The Gemini high and GPT rows say "chưa chạy" (not run yet); Gemini high has only a 3-query trial.
+- These files cover sole-planning only. In this mode DeepSeek and Gemini 3.8 Flash have been run in full, both levels each.
+  The GPT rows say "chưa chạy" (not run yet).
 - per_query_*.jsonl were scored with the original commonsense_constraint.py and hard_constraint.py and
   match eval.py exactly, for every constraint. error_counts.csv also matches the table printed by eval.py.
 - The files use the configuration names of the plan; the folders use the names sent by the code:
@@ -93,16 +93,29 @@ through GitHub Copilot, called via 9router (the API returned gpt-4o-2024-11-20 i
 
 - reasoning-low: run in full on 4/12/2026 (VN time), validation set, 180 queries. max_tokens 65,536; the answer is still
   cut at 4096 tokens. No answer reached either limit. Total cost 1.2988 USD.
-- reasoning-high: only the 3-query trial of 3/12 (queries 1, 81, 161; max_tokens 36,864). The 180-query run has not started.
+- reasoning-high: run in full on 10/12/2026, 18:14-19:48 (VN time), validation set, 180 queries, 5 threads. max_tokens 65,536;
+  the answer is still cut at 4096 tokens. No answer reached either limit: every call ended with finish_reason stop, the
+  longest output (thinking included) was 56,847 tokens. Total cost 16.7623 USD, exactly the list price (0.75/3.75 USD per
+  1M tokens in/out). This run used a different OpenRouter key from the low run; model, provider and price are the same.
+  The 3-query trial of 3/12 (queries 1, 81, 161; max_tokens 36,864) is kept in reasoning-high/thu/.
 
 Scores from the original eval.py (%):
 
 | Folder | Delivery | Commonsense micro | Commonsense macro | Hard micro | Hard macro | Final |
 |---|---:|---:|---:|---:|---:|---:|
 | reasoning-low | 100.0 | 93.47 | 57.78 | 65.24 | 40.56 | 27.22 (49/180) |
+| reasoning-high | 100.0 | 96.39 | 73.89 | 90.48 | 81.67 | 59.44 (107/180) |
 
 - Thinking tokens at low: 0 in 179 of 180 queries; query 67 used 1,017.
-- The parse log has the query number (`idx`) in every line. GitHub did not block the parser in this run.
+- Thinking tokens at high: mean 22,933, standard deviation 8,468, min 4,176, max 56,571. 9 queries (11, 57, 73, 78, 81,
+  101, 103, 110, 156) used more than 36,864 output tokens, the limit of the 3/12 trial.
+- Same query, low vs high: 66 queries pass only at high, 8 only at low (exact McNemar test, p ≈ 1.8e-12).
+- reasoning-high/proxy_sinh_validation.jsonl starts with 5 lines from a failed start at 17:52: HTTP 402 because the new key's
+  account had no credit yet. No plan was written and nothing was billed. In those 5 error messages the OpenRouter user id
+  is replaced by "[masked]"; every other byte of every file is as written by the run.
+- The parse log has the query number (`idx`) in every line. GitHub did not block the parser in either run.
+- thong_tin_openrouter_*.json (8/12 and 10/12/2026): OpenRouter's public model and endpoint data, saved by the
+  check step of the run script (no key data).
 - The folder layout is the same as for DeepSeek below.
 - reasoning-low/thu/KET_LUAN_validation.json says CAN_XEM ("look at it"): the rule then asked for more than 0 thinking
   tokens at low. That rule changed on 3/12; the file is kept as evidence.

@@ -12,6 +12,19 @@ gemini-3.8-flash_low,hard,Room Rule,62,3,4.84
 gemini-3.8-flash_low,hard,Cuisine,41,1,2.44
 gemini-3.8-flash_low,hard,Room Type,56,0,0.0
 gemini-3.8-flash_low,hard,Transportation,45,0,0.0
+gemini-3.8-flash_high,commonsense,Within Sandbox,180,4,2.22
+gemini-3.8-flash_high,commonsense,Complete Information,180,0,0.0
+gemini-3.8-flash_high,commonsense,Within Current City,180,0,0.0
+gemini-3.8-flash_high,commonsense,Reasonable City Route,180,0,0.0
+gemini-3.8-flash_high,commonsense,Diverse Restaurants,180,9,5.0
+gemini-3.8-flash_high,commonsense,Diverse Attractions,180,0,0.0
+gemini-3.8-flash_high,commonsense,Non-conf. Transportation,180,25,13.89
+gemini-3.8-flash_high,commonsense,Minimum Nights Stay,180,14,7.78
+gemini-3.8-flash_high,hard,Budget,176,27,15.34
+gemini-3.8-flash_high,hard,Room Rule,74,2,2.7
+gemini-3.8-flash_high,hard,Cuisine,46,0,0.0
+gemini-3.8-flash_high,hard,Room Type,64,1,1.56
+gemini-3.8-flash_high,hard,Transportation,50,0,0.0
 deepseek-v4-flash_low,commonsense,Within Sandbox,180,31,17.22
 deepseek-v4-flash_low,commonsense,Complete Information,180,3,1.67
 deepseek-v4-flash_low,commonsense,Within Current City,180,0,0.0
