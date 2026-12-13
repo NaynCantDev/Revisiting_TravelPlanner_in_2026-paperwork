@@ -233,7 +233,7 @@ Tên model trong code là `gemini-3.8-flash-reasoning-low` và `gemini-3.8-flash
 
 ## gpt-6-sol_low / gpt-6-sol_high
 
-**Chưa chạy**, kể cả chạy thử (W 3/12: chờ Nayn quyết định ngân sách).
+**Đã bỏ trước khi chạy** (Nayn quyết định 11/12): không chạy câu nào, kể cả chạy thử.
 
 Mới kiểm trước (Bước 0.2 đến 0.4), chỉ bằng GET /models và /endpoints, lúc 2026-12-03 16:02:48 giờ VN (file `openrouter_models_2026-12-03.json`):
 

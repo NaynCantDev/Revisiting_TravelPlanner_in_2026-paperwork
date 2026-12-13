@@ -26,11 +26,12 @@ RUN_LOG.md (written by hand). The scripts are on the private repo (folder `rti20
 | paired_low_high.csv, paired_low_high_idx.json | for the same query: passed by both levels, by one level only, or by neither; the JSON lists the query numbers | tao_phan_tich_loi.py |
 | error_examples.md | 3 failed plans, chosen by a fixed rule (smallest query number that fits) (in Vietnamese) | tao_phan_tich_loi.py |
 | parser_prompt_check.csv | one line per parse call: prompt tokens in the log minus tokens counted by us (o200k_base) | kiem_prompt_parser.py |
-| openrouter_models_2026-12-03.json | OpenRouter's public data on google/gemini-3.8-flash and openai/gpt-6-sol: reasoning object, providers, prices, limits | lay_thong_tin_openrouter.py |
+| openrouter_models_2026-12-03.json | OpenRouter's public data on google/gemini-3.8-flash and openai/gpt-6-sol: reasoning object, providers, prices, limits. A dated snapshot, kept as is; GPT-6 Sol was later dropped before any run | lay_thong_tin_openrouter.py |
 | RUN_LOG.md | run date, model ID, parameters, errors, scores, differences from the plan (in Vietnamese) | Gemini, GPT and parser sections: tao_runlog_0412.py |
 
 - These files cover sole-planning only. In this mode DeepSeek and Gemini 3.8 Flash have been run in full, both levels each.
-  The GPT rows say "chưa chạy" (not run yet).
+  GPT-6 Sol was dropped before any run (Nayn's decision, 11/12/2026); its two empty "chưa chạy" rows were removed from
+  the tables on 13/12/2026.
 - per_query_*.jsonl were scored with the original commonsense_constraint.py and hard_constraint.py and
   match eval.py exactly, for every constraint. error_counts.csv also matches the table printed by eval.py.
 - The files use the configuration names of the plan; the folders use the names sent by the code:
