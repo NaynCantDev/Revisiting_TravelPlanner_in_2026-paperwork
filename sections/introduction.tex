@@ -22,8 +22,7 @@ Without such results, it is unclear how much of the original gap has been closed
 
 % P4 This paper + RQs. Source: Google Doc, "Dan y paper > Introduction".
 This paper re-evaluates recent LLMs on TravelPlanner under the original sole-planning protocol.
-We run Gemini 3.8 Flash, GPT-6 Sol and DeepSeek-V4.1-Flash, each at a low and a high reasoning level, on the 180 validation queries with the Direct strategy, and score all plans with the official evaluator and a single fixed parser.
-\mention{Run so far (RUN\_LOG.md, 10 December): DeepSeek-V4.1-Flash low and high, Gemini 3.8 Flash low and high; GPT-6 Sol not run. Keep the model list in line with the runs that are completed.}
+We run Gemini 3.8 Flash and DeepSeek-V4.1-Flash, each at a low and a high reasoning level, on the 180 validation queries with the Direct strategy, and score all plans with the official evaluator and a single fixed parser.
 We address three research questions:
 \begin{itemize}
   \item \textbf{RQ1:} What final pass rate do current LLMs reach, compared with GPT-4-Turbo in 2024 under the same configuration?
@@ -33,7 +32,7 @@ We address three research questions:
 
 % P5 Contributions. Source: Google Doc, "Dong gop". Numbers from results/.
 Our contributions are as follows.
-(1) We report updated sole-planning results for \needresult{} model configurations on the TravelPlanner validation set, placed next to the 2024 baselines (Table~\ref{tab:main}).
+(1) We report updated sole-planning results for four model configurations on the TravelPlanner validation set, placed next to the 2024 baselines (Table~\ref{tab:main}).
 (2) We quantify the effect of the reasoning level on both the final pass rate and the cost per query (Table~\ref{tab:cost}).
 (3) We analyse which constraints remain the main source of failure (Section~\ref{sec:analysis}).
 (4) We release our code and per-query results.

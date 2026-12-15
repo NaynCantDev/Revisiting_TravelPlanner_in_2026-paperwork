@@ -14,13 +14,10 @@ from pathlib import Path
 ROWS = [
     ("gemini-3.8-flash_low", "Gemini 3.8 Flash", "low", False),
     ("gemini-3.8-flash_high", "Gemini 3.8 Flash", "high", False),
-    ("gpt-6-sol_low", "GPT-6 Sol", "low", False),
-    ("gpt-6-sol_high", "GPT-6 Sol", "high", False),
     ("deepseek-v4-flash_low", "DeepSeek-V4.1-Flash", "low", False),
     ("deepseek-v4-flash_high", "DeepSeek-V4.1-Flash", "high", False),
-    ("deepseek-v4-pro_low", "DeepSeek-V4-Pro", "low", True),
-    ("deepseek-v4-pro_high", "DeepSeek-V4-Pro", "high", True),
 ]
+# GPT-6 Sol and DeepSeek-V4-Pro dropped from the study (team decision, 11/12).
 RUN = "đã chạy"
 
 
@@ -131,7 +128,7 @@ def table_errors(path):
         r"\centering",
         r"\caption{Constraint failure rates (\%) with the number of failed plans in brackets. "
         r"Commonsense constraints are counted over all 180 plans; hard constraints only over the plans for which the evaluator checks them, "
-        r"excluding queries where the constraint does not apply. Only configurations that have been run are shown.}",
+        r"excluding queries where the constraint does not apply.}",
         r"\label{tab:errors}",
         r"\small",
         r"\begin{tabular}{ll" + "c" * len(cfgs) + "}",
