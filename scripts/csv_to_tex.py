@@ -136,7 +136,8 @@ def table_errors(path):
         r"\small",
         r"\begin{tabular}{ll" + "c" * len(cfgs) + "}",
         r"\toprule",
-        r"Type & Constraint & " + " & ".join(f"{short[lab]} {lev}" for _, lab, lev in cfgs) + r" \\",
+        # two-line headers (fix 11/12: four columns overflowed the text width by 40pt)
+        r"Type & Constraint & " + " & ".join(r"\shortstack{" + short[lab] + r"\\" + lev + "}" for _, lab, lev in cfgs) + r" \\",
         r"\midrule",
     ]
     for typ, names in (("Hard", HARD), ("Commonsense", COMMON)):
