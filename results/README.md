@@ -19,7 +19,7 @@ RUN_LOG.md (written by hand). The scripts are on the private repo (folder `rti20
 | File | Content | Made by |
 |---|---|---|
 | table1_metrics.csv | the 6 metrics of each configuration, plus the GPT-4-Turbo 2024 row | tao_results_6_cau_hinh.py |
-| table2_cost.csv | tokens, cost and time per query | tao_results_6_cau_hinh.py |
+| table2_cost.csv | tokens, cost and time per query. The 4 average token columns have 2 decimals since 18/12/2026 (see below) | tao_results_6_cau_hinh.py |
 | fig1_fpr_by_level.png, fig1_fpr_by_level.pdf | Final Pass Rate by difficulty (60 queries per level). Legend: low / high; no title. The PDF is vector, with real text | ve_fig1.py |
 | per_query_deepseek-v4-flash_low.jsonl, per_query_deepseek-v4-flash_high.jsonl, per_query_gemini-3.8-flash_low.jsonl, per_query_gemini-3.8-flash_high.jsonl | one line per query: each constraint passed or failed, the reason, and final_pass | tao_results_6_cau_hinh.py (the two DeepSeek files: tao_results_deepseek.py, 2/12) |
 | error_counts.csv | how many plans fail each of the 13 constraints, for each configuration | tao_phan_tich_loi.py |
@@ -32,6 +32,10 @@ RUN_LOG.md (written by hand). The scripts are on the private repo (folder `rti20
 - These files cover sole-planning only. In this mode DeepSeek and Gemini 3.8 Flash have been run in full, both levels each.
   GPT-6 Sol was dropped before any run (Nayn's decision, 11/12/2026); its two empty "chưa chạy" rows were removed from
   the tables on 13/12/2026.
+- table2_cost.csv, 18/12/2026: the 4 average token columns are stored with 2 decimals instead of 1. Table 2 of the paper
+  rounds them to integers; with 1 decimal they were rounded twice. DeepSeek low visible output: 100,348 / 180 = 557.49,
+  stored as 557.5, printed as 558; the correct value is 557. For 180 queries every average is k/180, so 2 decimals always
+  round to the correct integer. No other value in the file changed.
 - per_query_*.jsonl were scored with the original commonsense_constraint.py and hard_constraint.py and
   match eval.py exactly, for every constraint. error_counts.csv also matches the table printed by eval.py.
 - The files use the configuration names of the plan; the folders use the names sent by the code:
